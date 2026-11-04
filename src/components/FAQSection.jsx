@@ -12,7 +12,7 @@ const FAQSection = () => {
     },
     {
       question: 'Windows says “Windows protected your PC” when I open an installer. Is it safe?',
-      answer: 'That is Windows SmartScreen, which warns about any new app that is not code-signed yet. Click More info, then Run anyway. To confirm the file is exactly what we published, compare its SHA-256 checksum (shown on the Downloads page) with the output of Get-FileHash in PowerShell.'
+      answer: 'That is Windows SmartScreen, which warns about any new app that is not code-signed yet. Click More info, then Run anyway.'
     },
     {
       question: 'Does NfyniQ Chat need the internet or a server? Can I use it on my phone?',

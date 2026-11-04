@@ -65,7 +65,7 @@ export const productsData = [
       'Requirements': 'Windows 10/11 64-bit, OpenGL 3.3 graphics'
     },
     downloads: [
-      { name: 'Windows Installer (.exe)', file: 'RoboSimStudio-1.0.1-Setup.exe', size: '8.0 MB', path: `${RELEASES}/robosim-v1.0.1/RoboSimStudio-1.0.1-Setup.exe`, sha256: '44d585e240f47c6ef8c6fdb0567a828a47c79e3409660341407eb2da58762792' },
+      { name: 'Windows Installer (.exe)', file: 'RoboSimStudio-1.0.1-Setup.exe', size: '8.0 MB', path: `${RELEASES}/robosim-v1.0.1/RoboSimStudio-1.0.1-Setup.exe` },
       { name: 'User Manual (PDF)', file: 'RoboSim_Studio_1.0.1_User_Manual.pdf', size: '7.9 MB', path: `${BASE}manuals/RoboSim_Studio_1.0.1_User_Manual.pdf` }
     ],
     dlTags: ['Windows 10/11 x64', 'Installer', 'OpenGL 3.3'],
@@ -117,8 +117,8 @@ export const productsData = [
       'Supported OS': 'Windows 10/11 (x64), Android 5.1+'
     },
     downloads: [
-      { name: 'Windows Installer (.exe)', file: 'NfyniQ-Chat-Setup-2.2.0.exe', size: '78.2 MB', path: `${RELEASES}/chat-v2.2.0/NfyniQ-Chat-Setup-2.2.0.exe`, sha256: '13b16981b37daa37ffc1d359a5fc75376e1e8936956a6090578f61c81601a044' },
-      { name: 'Android App (.apk)', file: 'NfyniQ-Chat-2.2.0.apk', size: '3.9 MB', path: `${RELEASES}/chat-v2.2.0/NfyniQ-Chat-2.2.0.apk`, sha256: '4d0525970362fe4e95cf48c4a30162389d5264dfec3fb32d4dfa1cb7e874b129' }
+      { name: 'Windows Installer (.exe)', file: 'NfyniQ-Chat-Setup-2.2.0.exe', size: '78.2 MB', path: `${RELEASES}/chat-v2.2.0/NfyniQ-Chat-Setup-2.2.0.exe` },
+      { name: 'Android App (.apk)', file: 'NfyniQ-Chat-2.2.0.apk', size: '3.9 MB', path: `${RELEASES}/chat-v2.2.0/NfyniQ-Chat-2.2.0.apk` }
     ],
     dlTags: ['Windows 10/11 x64', 'Android 5.1+', 'Works Offline'],
     releaseNotes: [
@@ -166,7 +166,7 @@ export const productsData = [
       'Supported OS': 'Windows 10/11 (x64)'
     },
     downloads: [
-      { name: 'Windows Installer (.exe)', file: 'Smart-Reminder-Assistant-Setup-1.2.0.exe', size: '105.7 MB', path: `${RELEASES}/reminder-v1.2.0/Smart-Reminder-Assistant-Setup-1.2.0.exe`, sha256: '48d3a69b4683db607521f2905718829b3a999d6e44048fdca85b6ac309a4dbdd' }
+      { name: 'Windows Installer (.exe)', file: 'Smart-Reminder-Assistant-Setup-1.2.0.exe', size: '105.7 MB', path: `${RELEASES}/reminder-v1.2.0/Smart-Reminder-Assistant-Setup-1.2.0.exe` }
     ],
     dlTags: ['Windows 10/11 x64', 'Installer', 'Runs in Tray'],
     releaseNotes: [

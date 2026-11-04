@@ -71,7 +71,7 @@ npm run dev        # http://localhost:5173/NfyniQ/
 npm run build      # production build into dist/
 ```
 
-- **Products** (names, text, screenshots, download links, checksums):
+- **Products** (names, text, screenshots, download links):
   `src/data/productsData.js` — the home page, products page, downloads,
   footer and search all update from this one file.
 - **User manuals**: `src/components/SubPages.jsx` (Documentation section).
@@ -82,9 +82,8 @@ npm run build      # production build into dist/
 ### Releasing a new version
 1. Create a release with a new tag (e.g. `chat-v2.1.0`) and upload the installer.
 2. In `src/data/productsData.js` update `version`, the download `file`, `path`,
-   `size`, `sha256` and `releaseNotes`.
-3. Get the checksum in PowerShell: `Get-FileHash .\NfyniQ-Chat-Setup-2.1.0.exe`
-4. Commit and push — the site redeploys itself.
+   `size` and `releaseNotes`.
+3. Commit and push — the site redeploys itself.
 
 ---
 

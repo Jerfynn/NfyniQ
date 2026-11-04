@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { productsData } from '../data/productsData';
-import { Download, Search, CheckCircle, ArrowRight, BookOpen, Music, ShieldCheck, Sparkles, ExternalLink, Copy, Check } from 'lucide-react';
+import { Download, Search, CheckCircle, ArrowRight, BookOpen, Sparkles } from 'lucide-react';
 
 // FUTURISTIC & HIGH-PERFORMANCE DOWNLOADS HUB
 export const Downloads = () => {
   const [selectedOS, setSelectedOS] = useState('All');
   const [search, setSearch] = useState('');
-  const [copiedCmd, setCopiedCmd] = useState(false);
   const [selectedChangelog, setSelectedChangelog] = useState(null);
   const [focusId, setFocusId] = useState(null);
 
@@ -45,11 +44,6 @@ export const Downloads = () => {
     return matchesSearch;
   });
 
-  const handleCopyHash = (hash) => {
-    if (navigator.clipboard) navigator.clipboard.writeText(hash);
-    setCopiedCmd(hash);
-    setTimeout(() => setCopiedCmd(false), 2000);
-  };
 
   return (
     <div className="page-container dl-page-wrapper">
@@ -168,14 +162,6 @@ export const Downloads = () => {
                     </div>
                     <span className="dl-pkg-size">{dl.size}</span>
                   </a>
-                  {dl.sha256 && (
-                    <button type="button" className="dl-hash-row" onClick={() => handleCopyHash(dl.sha256)} title="Copy SHA-256 checksum">
-                      <ShieldCheck size={12} />
-                      <span className="dl-hash-label">SHA-256</span>
-                      <code>{dl.sha256.slice(0, 16)}…{dl.sha256.slice(-8)}</code>
-                      <span className="dl-hash-copy">{copiedCmd === dl.sha256 ? <><Check size={12} /> Copied</> : <><Copy size={12} /> Copy</>}</span>
-                    </button>
-                  )}
                   </React.Fragment>
                 ))}
               </div>
@@ -241,25 +227,6 @@ export const Downloads = () => {
         </div>
       )}
 
-      {/* Install help + all releases */}
-      <div className="dl-cli-terminal-banner">
-        <div className="dl-cli-header">
-          <div className="dl-cli-title-group">
-            <ShieldCheck size={18} className="dl-cli-ico" />
-            <div>
-              <h4 className="dl-cli-title">Windows says “Windows protected your PC”?</h4>
-              <p className="dl-cli-desc">
-                New apps that aren’t code-signed yet trigger SmartScreen. Click <strong>More info</strong>, then <strong>Run anyway</strong>.
-                To check a file wasn’t changed, compare its SHA-256 in PowerShell: <code>Get-FileHash .\file.exe</code>
-              </p>
-            </div>
-          </div>
-          <a className="dl-cli-copy-btn" href="https://github.com/Jerfynn/NfyniQ/releases" target="_blank" rel="noopener noreferrer">
-            <ExternalLink size={14} />
-            <span>All releases on GitHub</span>
-          </a>
-        </div>
-      </div>
     </div>
   );
 };

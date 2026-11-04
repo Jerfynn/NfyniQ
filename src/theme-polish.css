@@ -175,17 +175,7 @@ img[class*="image"], [class*="image-wrapper"], [class*="img-wrapper"], [class*="
 
 
 /* ---------- Downloads / docs / forms details ---------- */
-.dl-hash-row {
-  display: flex; align-items: center; gap: 8px; width: 100%; margin: 4px 0 8px; padding: 6px 10px;
-  border-radius: 6px; cursor: pointer; background: var(--bg-tertiary); border: 1px solid var(--border-muted);
-  color: var(--text-muted); font-size: 0.75rem; text-align: left;
-}
-.dl-hash-row:hover { color: var(--text); border-color: var(--accent); }
-.dl-hash-label { font-weight: 700; }
-.dl-hash-row code { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.dl-hash-copy { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; flex: none; }
 .dl-software-card.dl-focus { outline: 2px solid var(--accent); outline-offset: 4px; }
-.dl-cli-desc code { font-size: 0.8em; padding: 1px 6px; border-radius: 4px; background: var(--bg-tertiary); }
 
 .contact-error-banner {
   margin-top: 1rem; padding: 0.9rem 1rem; border-radius: var(--radius);
