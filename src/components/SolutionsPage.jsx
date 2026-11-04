@@ -1,5 +1,5 @@
 import React from 'react';
-import { Waves, Cpu, Zap, Activity, Radio, Sparkles, ArrowRight, CheckCircle, ShieldCheck } from 'lucide-react';
+import { Waves, Cpu, Zap, Radio, ArrowRight, CheckCircle } from 'lucide-react';
 import ScopeEstimator from './ScopeEstimator';
 
 const SolutionsPage = ({ onNavigateTab, onSelectProductById }) => {

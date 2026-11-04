@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle, ShieldCheck, Cpu, Code2, Wrench, Download } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState(0);
@@ -47,7 +47,7 @@ const FAQSection = () => {
   return (
     <div className="faq-section-container">
       <div className="section-header-centered" style={{ marginBottom: '2.5rem' }}>
-        <div className="section-badge" style={{ background: 'rgba(3, 105, 161, 0.08)', color: 'var(--teal)' }}>
+        <div className="section-badge" style={{ background: 'var(--surface-2)', color: 'var(--teal)' }}>
           Frequently Asked Questions
         </div>
         <h2 className="section-title">Common Engineering & Product Questions</h2>

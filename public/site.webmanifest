@@ -4,8 +4,8 @@
   "description": "Universal Technology and Product Engineering Portal",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#070C18",
-  "theme_color": "#070C18",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "favicon.svg",

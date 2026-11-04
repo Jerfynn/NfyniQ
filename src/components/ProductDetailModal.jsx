@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, CheckCircle, Download, BookOpen, Layers, Cpu, ExternalLink, ArrowRight, ShieldCheck, HardDrive, FileText } from 'lucide-react';
+import { X, CheckCircle, Download, BookOpen, ArrowRight, FileText } from 'lucide-react';
 
 const ProductDetailModal = ({ product, onClose, onNavigateTab }) => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);

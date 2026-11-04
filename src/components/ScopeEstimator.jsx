@@ -1,18 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  Cpu, 
-  Monitor, 
-  Smartphone, 
-  Globe, 
-  Sparkles, 
-  ArrowRight, 
-  CheckCircle2, 
-  Clock, 
-  Sliders, 
-  Layers, 
-  Zap, 
-  Send 
-} from 'lucide-react';
+import { Cpu, Monitor, Smartphone, Globe, ArrowRight, Clock, Sliders } from 'lucide-react';
 
 const ScopeEstimator = ({ onApplyEstimate, onNavigateTab }) => {
   const [platform, setPlatform] = useState('Desktop Software (Qt/C++/Python)');

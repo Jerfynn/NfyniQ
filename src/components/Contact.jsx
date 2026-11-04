@@ -1,21 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import ScopeEstimator from './ScopeEstimator';
 import FAQSection from './FAQSection';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Send, 
-  CheckCircle, 
-  ArrowRight, 
-  ShieldCheck, 
-  Clock, 
-  Building2, 
-  User, 
-  MessageSquare,
-  Loader2,
-  AlertCircle
-} from 'lucide-react';
+import { Mail, Phone, Send, CheckCircle, ArrowRight, ShieldCheck, Clock, Building2, User, Loader2 } from 'lucide-react';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -51,19 +36,6 @@ const Contact = () => {
       }
     }
   }, []);
-
-  const handleApplyEstimate = (est) => {
-    setFormData(prev => ({
-      ...prev,
-      requirement: est.requirement,
-      productOrService: est.productOrService,
-      message: est.message
-    }));
-    const formElement = document.getElementById('contact-form-section');
-    if (formElement) {
-      formElement.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const handleChange = (e) => {
     setFormData(prev => ({
@@ -155,11 +127,6 @@ const Contact = () => {
         <p className="page-subtitle">
           Let's build the right solution for your application. Connect directly with our engineering team for technical consultations, software customizations, or formal quotation requests.
         </p>
-      </div>
-
-      {/* Interactive Scope & Quote Estimator Widget */}
-      <div style={{ marginBottom: '3.5rem' }}>
-        <ScopeEstimator onApplyEstimate={handleApplyEstimate} />
       </div>
 
       <div id="contact-form-section" className="contact-layout-grid">

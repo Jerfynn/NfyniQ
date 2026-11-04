@@ -43,6 +43,7 @@ must match exactly (dots, not underscores).
 
 | Product | Release tag | File name |
 |---|---|---|
+| RoboSim Studio 1.0.1 | `robosim-v1.0.1` | `RoboSimStudio-1.0.1-Setup.exe` (the PDF manual is already hosted in `public/manuals/`) |
 | NfyniQ Chat 2.2 | `chat-v2.2.0` | `NfyniQ-Chat-Setup-2.2.0.exe` **and** `NfyniQ-Chat-2.2.0.apk` (both in the same release) |
 | Smart Reminder Assistant | `reminder-v1.2.0` | `Smart-Reminder-Assistant-Setup-1.2.0.exe` |
 | Sonar Viewer, AI Embedded Studio, NfynDown, NfyniQ Music | `v1.0.0` | `SonarViewer_Setup.exe`, `sonarviewer-macos-app.zip`, `sonarviewer-linux-deb.zip`, `AI_Embedded_Studio.exe`, `NfynDown.exe`, `NfyniQ_Music_Setup.exe` |
@@ -55,6 +56,7 @@ Repo → **Releases** → **Draft a new release** → Choose a tag → type the 
 Or with the GitHub CLI:
 
 ```bash
+gh release create robosim-v1.0.1 RoboSimStudio-1.0.1-Setup.exe --repo Jerfynn/NfyniQ --title "RoboSim Studio 1.0.1"
 gh release create chat-v2.2.0 NfyniQ-Chat-Setup-2.2.0.exe NfyniQ-Chat-2.2.0.apk --repo Jerfynn/NfyniQ --title "NfyniQ Chat 2.2.0"
 gh release create reminder-v1.2.0 Smart-Reminder-Assistant-Setup-1.2.0.exe --repo Jerfynn/NfyniQ --title "Smart Reminder Assistant 1.2.0"
 ```
@@ -73,10 +75,9 @@ npm run build      # production build into dist/
   `src/data/productsData.js` — the home page, products page, downloads,
   footer and search all update from this one file.
 - **User manuals**: `src/components/SubPages.jsx` (Documentation section).
-- **Colours and theme**: tokens in `src/index.css`, fine-tuning in
-  `src/theme-polish.css`.
-- **"Just Released" spotlight**: `src/components/NewReleases.jsx` and
-  `src/new-releases.css`.
+- **Look and feel** (black-and-white theme, fonts, spacing): tokens in `src/index.css`,
+  layout and component styling in `src/theme-polish.css`.
+- **Home page**: `src/components/HomePage.jsx` (intro, product list, services, contact).
 
 ### Releasing a new version
 1. Create a release with a new tag (e.g. `chat-v2.1.0`) and upload the installer.

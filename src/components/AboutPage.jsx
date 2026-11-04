@@ -1,20 +1,5 @@
 import React from 'react';
-import { 
-  ShieldCheck, 
-  Cpu, 
-  Code2, 
-  Globe, 
-  ArrowRight, 
-  ArrowLeft, 
-  CheckCircle, 
-  Terminal, 
-  Layers, 
-  Activity, 
-  Smartphone, 
-  Monitor, 
-  Sparkles,
-  Zap
-} from 'lucide-react';
+import { Cpu, Globe, ArrowRight, ArrowLeft, Smartphone, Monitor } from 'lucide-react';
 
 const AboutPage = ({ onNavigateTab }) => {
   const pillars = [

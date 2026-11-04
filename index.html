@@ -8,16 +8,16 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="image_src" href="https://jerfynn.github.io/NfyniQ/og-preview.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070C18" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="https://jerfynn.github.io/NfyniQ/" />
     <meta property="og:url" content="https://jerfynn.github.io/NfyniQ/" />
 
     <!-- Primary Meta Tags -->
     <title>NfyniQ Technologies | Universal Technology & Engineering Portal</title>
     <meta name="title" content="NfyniQ Technologies | Universal Technology & Engineering Portal" />
-    <meta name="description" content="NfyniQ builds desktop software and engineering tools: NfyniQ Chat (offline office messenger for Windows and Android), Smart Reminder Assistant, Sonar Viewer, AI Embedded Studio, NfynDown and NfyniQ Music." />
-    <meta name="keywords" content="NfyniQ, NfyniQ Chat, NfyniQ Chat Android, offline chat app, Smart Reminder Assistant, offline LAN chat, desktop reminder app, software engineering, desktop software, mobile applications, embedded AI, edge computing, hydro-acoustic sonar, Ping Viewer, NfynDown, AI Embedded Studio, Youtify" />
+    <meta name="description" content="NfyniQ builds desktop software and engineering tools: RoboSim Studio (robot simulation), NfyniQ Chat (offline office messenger for Windows and Android), Smart Reminder Assistant, Sonar Viewer, AI Embedded Studio, NfynDown and NfyniQ Music." />
+    <meta name="keywords" content="NfyniQ, RoboSim Studio, robot simulation software, NfyniQ Chat, NfyniQ Chat Android, offline chat app, Smart Reminder Assistant, offline LAN chat, desktop reminder app, software engineering, desktop software, mobile applications, embedded AI, edge computing, hydro-acoustic sonar, Ping Viewer, NfynDown, AI Embedded Studio, Youtify" />
     <meta name="author" content="NfyniQ Technologies" />
     <meta name="robots" content="index, follow" />
 
@@ -39,6 +39,15 @@
     <meta name="twitter:description" content="Desktop apps and engineering tools — now with NfyniQ Chat 2.2 for Windows and Android, and Smart Reminder Assistant." />
     <meta name="twitter:image" content="https://jerfynn.github.io/NfyniQ/og-preview.png" />
     <meta name="twitter:image:alt" content="NfyniQ Technologies" />
+    <script>
+      // Apply the saved or system theme before the page paints (prevents a flash)
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('nfyniq-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

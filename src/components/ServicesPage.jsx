@@ -1,20 +1,5 @@
 import React from 'react';
-import { 
-  Globe, 
-  Smartphone, 
-  Monitor, 
-  Cpu, 
-  CheckCircle, 
-  ArrowRight, 
-  Code2, 
-  Database, 
-  Terminal, 
-  Radio, 
-  Layers, 
-  ShieldCheck,
-  Zap,
-  Activity
-} from 'lucide-react';
+import { Globe, Smartphone, Monitor, Cpu, CheckCircle, ArrowRight, Database } from 'lucide-react';
 
 const ServicesPage = ({ onNavigateTab }) => {
   const serviceOfferings = [

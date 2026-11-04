@@ -1,21 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Search, 
-  Command, 
-  X, 
-  ArrowRight, 
-  BookOpen, 
-  Download, 
-  Layers, 
-  Cpu, 
-  Monitor, 
-  Mail, 
-  FileText, 
-  Sparkles, 
-  ExternalLink,
-  ShieldCheck,
-  Compass
-} from 'lucide-react';
+import { Search, ArrowRight, BookOpen, Download, Layers, Cpu, Monitor, Mail, Sparkles, ShieldCheck, Compass } from 'lucide-react';
 import { productsData } from '../data/productsData';
 
 const CommandPalette = ({ isOpen, onClose, onNavigateTab, onSelectProduct }) => {

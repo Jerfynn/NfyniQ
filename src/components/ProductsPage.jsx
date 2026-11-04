@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { productsData } from '../data/productsData';
-import { ArrowRight, CheckCircle, Download, BookOpen, Search, Layers, Monitor, Cpu, Music, FileText } from 'lucide-react';
+import { ArrowRight, CheckCircle, Download, BookOpen, Search } from 'lucide-react';
 
 const ProductsPage = ({ onSelectProduct, onNavigateTab }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = ['All', 'Marine & Acoustic Systems', 'Embedded & Edge AI', 'Desktop Utility Software', 'Audio & Media Streaming'];
+  const categories = ['All', ...new Set(productsData.map(p => p.category))];
 
   const filteredProducts = productsData.filter(prod => {
     const matchesCat = selectedCategory === 'All' || prod.category === selectedCategory;
@@ -32,9 +32,9 @@ const ProductsPage = ({ onSelectProduct, onNavigateTab }) => {
       {/* Header */}
       <div className="page-header-block" style={{ margin: '0 auto 2.5rem' }}>
         <div className="section-badge">Product Portfolio</div>
-        <h1 className="page-title">Specialized Software Products & Platforms</h1>
+        <h1 className="page-title">Our Products</h1>
         <p className="page-subtitle">
-          Engineered for mission-critical reliability, native computational performance, and intuitive user experiences.
+          Software developed and maintained by NfyniQ Technologies. Every product is free to download.
         </p>
       </div>
 

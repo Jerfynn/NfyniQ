@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import CanvasBackground from './components/CanvasBackground';
 import HomePage from './components/HomePage';
 import ProductsPage from './components/ProductsPage';
 import ServicesPage from './components/ServicesPage';
@@ -8,27 +7,12 @@ import AboutPage from './components/AboutPage';
 import Contact from './components/Contact';
 import ProductDetailModal from './components/ProductDetailModal';
 import CommandPalette from './components/CommandPalette';
-import FloatingLabBar from './components/FloatingLabBar';
 import { Downloads, Documentation } from './components/SubPages';
 import { productsData } from './data/productsData';
-import { 
-  Terminal, 
-  Menu, 
-  X, 
-  ArrowRight, 
-  Globe, 
-  Mail, 
-  ShieldCheck, 
-  Layers, 
-  Cpu, 
-  Download, 
-  BookOpen, 
-  Sparkles,
-  ExternalLink,
-  Search
-} from 'lucide-react';
+import { Menu, X, Mail, Sun, Moon } from 'lucide-react';
 import './App.css';
 import './theme-polish.css';
+import './corporate.css';
 import brandMark from './assets/brand-mark.svg';
 
 function App() {
@@ -44,8 +28,20 @@ function App() {
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [navProgress, setNavProgress] = useState(0);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+
+  // Light / dark theme: starts from the saved choice, else the device setting
+  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'light');
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0C0C0E' : '#FFFFFF');
+  }, [theme]);
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try { localStorage.setItem('nfyniq-theme', next); } catch { /* storage unavailable */ }
+  };
 
   // Global Ctrl+K / Cmd+K listener
   useEffect(() => {
@@ -57,19 +53,6 @@ function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  // Trigger smooth loading bar on initial mount
-  useEffect(() => {
-    setNavProgress(30);
-    const t1 = setTimeout(() => setNavProgress(75), 100);
-    const t2 = setTimeout(() => setNavProgress(100), 250);
-    const t3 = setTimeout(() => setNavProgress(0), 550);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-    };
   }, []);
 
   useEffect(() => {
@@ -114,18 +97,12 @@ function App() {
   }, [mobileMenuOpen, selectedProduct]);
 
   const navigateTo = (tab) => {
-    if (tab !== activeTab) {
-      setNavProgress(35);
-      setTimeout(() => setNavProgress(80), 80);
-      setTimeout(() => setNavProgress(100), 200);
-      setTimeout(() => setNavProgress(0), 450);
-    }
     setActiveTab(tab);
     setMobileMenuOpen(false);
     if (window.location.hash !== '#' + tab) {
       window.history.pushState({ tab }, '', '#' + tab);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   };
 
   const handleSelectProductById = (prodId) => {
@@ -172,269 +149,139 @@ function App() {
     }
   };
 
+  const NAV = [
+    { id: 'home', label: 'Home' },
+    { id: 'products', label: 'Products' },
+    { id: 'services', label: 'Services' },
+    { id: 'downloads', label: 'Downloads' },
+    { id: 'documentation', label: 'Docs' },
+    { id: 'about', label: 'About' },
+    { id: 'contact', label: 'Contact' }
+  ];
+
+  const go = (tab) => (e) => { e.preventDefault(); navigateTo(tab); };
+
   return (
-    <>
-      <CanvasBackground />
+    <div className="app-container">
+      <a className="skip-link" href="#main">Skip to content</a>
 
-      <div className="app-container">
-        {/* Futuristic Top Loading / Refreshing Progress Bar */}
-        <div 
-          className="top-loading-bar" 
-          style={{ 
-            width: `${navProgress}%`, 
-            opacity: navProgress > 0 ? 1 : 0,
-            transition: navProgress === 0 ? 'opacity 0.25s ease' : 'width 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease'
-          }} 
+      <header className="navbar">
+        <a className="nav-brand" href="#home" onClick={go('home')} aria-label="NfyniQ home">
+          <img src={brandMark} alt="" width="32" height="32" />
+          <span className="nav-brand-text"><strong>NfyniQ</strong><small>Technologies</small></span>
+        </a>
+
+        <nav className="nav-links" aria-label="Main">
+          {NAV.map(item => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={go(item.id)}
+              className={`nav-link ${activeTab === item.id ? 'active' : ''}`}
+              aria-current={activeTab === item.id ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="nav-actions">
+        <button
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+        >
+          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+        <button
+          className="mobile-nav-toggle"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileMenuOpen}
+        >
+          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+        </div>
+      </header>
+
+      {mobileMenuOpen && (
+        <nav className="mobile-menu" aria-label="Mobile">
+          {NAV.map(item => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={go(item.id)}
+              className={`mobile-nav-item ${activeTab === item.id ? 'active' : ''}`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      )}
+
+      <main className={`main-content ${activeTab === 'home' ? 'is-home' : ''}`} id="main">
+        <div key={activeTab} className="page-transition-wrapper">
+          {renderContent()}
+        </div>
+      </main>
+
+      {selectedProduct && (
+        <ProductDetailModal
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+          onNavigateTab={navigateTo}
         />
+      )}
 
-        {/* Sticky Modern Navbar */}
-        <header className="navbar">
-          <div className="nav-brand-area" onClick={() => navigateTo('home')}>
-            <div className="nav-logo">
-              <div className="nav-logo-icon-box">
-                <img src={brandMark} alt="" width="36" height="36" />
-              </div>
-              <div className="nav-logo-text-group">
-                <span className="brand-name">NfyniQ</span>
-                <span className="brand-sub">Technologies</span>
-              </div>
-            </div>
+      {/* Ctrl+K quick search */}
+      <CommandPalette
+        isOpen={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        onNavigateTab={navigateTo}
+        onSelectProduct={(prod) => setSelectedProduct(prod)}
+      />
+
+      <footer className="site-footer">
+        <div className="site-footer-inner">
+          <div className="site-footer-col site-footer-about">
+            <a className="nav-brand" href="#home" onClick={go('home')}>
+              <img src={brandMark} alt="" width="28" height="28" />
+              <span>NfyniQ Technologies</span>
+            </a>
+            <p>Desktop and mobile software for robotics, marine systems and teams, plus custom engineering services.</p>
           </div>
-
-          <nav className="nav-links">
-            <span
-              className={`nav-link ${activeTab === 'home' ? 'active' : ''}`}
-              onClick={() => navigateTo('home')}
-            >
-              Home
-            </span>
-
-            <span
-              className={`nav-link ${activeTab === 'products' ? 'active' : ''}`}
-              onClick={() => navigateTo('products')}
-            >
-              Products
-            </span>
-
-            <span
-              className={`nav-link ${activeTab === 'services' ? 'active' : ''}`}
-              onClick={() => navigateTo('services')}
-            >
-              Services
-            </span>
-
-            <span
-              className={`nav-link ${activeTab === 'solutions' ? 'active' : ''}`}
-              onClick={() => navigateTo('solutions')}
-            >
-              Solutions
-            </span>
-
-            <span
-              className={`nav-link ${activeTab === 'downloads' ? 'active' : ''}`}
-              onClick={() => navigateTo('downloads')}
-            >
-              Downloads
-            </span>
-
-            <span
-              className={`nav-link ${activeTab === 'documentation' ? 'active' : ''}`}
-              onClick={() => navigateTo('documentation')}
-            >
-              Documentation
-            </span>
-
-            <span
-              className={`nav-link ${activeTab === 'about' ? 'active' : ''}`}
-              onClick={() => navigateTo('about')}
-            >
-              About
-            </span>
-
-            <span
-              className={`nav-link ${activeTab === 'contact' ? 'active' : ''}`}
-              onClick={() => navigateTo('contact')}
-            >
-              Contact
-            </span>
-          </nav>
-
-          <div className="nav-right-actions">
-            {/* Search Spotlight Trigger Button */}
-            <button 
-              className="nav-search-trigger-btn"
-              onClick={() => setIsCommandPaletteOpen(true)}
-              title="Search (Ctrl+K)"
-            >
-              <Search size={14} />
-              <span className="nav-search-text">Search...</span>
-              <kbd className="nav-search-kbd">Ctrl K</kbd>
-            </button>
-
-            <button className="nav-get-in-touch-btn" onClick={() => navigateTo('contact')}>
-              <span>Get in Touch</span>
-              <ArrowRight size={14} />
-            </button>
-
-            {/* Mobile menu trigger button */}
-            <button 
-              className="mobile-nav-toggle" 
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+          <div className="site-footer-col">
+            <h4>Products</h4>
+            <ul>
+              {productsData.map(prod => (
+                <li key={prod.id}><button onClick={() => setSelectedProduct(prod)}>{prod.name}</button></li>
+              ))}
+            </ul>
           </div>
-        </header>
-
-        {/* Mobile Navigation Drawer & Backdrop */}
-        <div 
-          className={`mobile-menu-backdrop ${mobileMenuOpen ? 'open' : ''}`} 
-          onClick={() => setMobileMenuOpen(false)}
-          aria-hidden="true"
-        />
-        <div className={`mobile-menu-drawer ${mobileMenuOpen ? 'open' : ''}`}>
-          {/* Quick Search inside Mobile Drawer */}
-          <button 
-            className="mobile-search-trigger-btn"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              setIsCommandPaletteOpen(true);
-            }}
-          >
-            <Search size={16} />
-            <span>Search software & manuals...</span>
-            <kbd className="nav-search-kbd">Ctrl K</kbd>
-          </button>
-
-          <div className="mobile-drawer-links">
-            <span className={`mobile-nav-item ${activeTab === 'home' ? 'active' : ''}`} onClick={() => navigateTo('home')}>Home</span>
-            <span className={`mobile-nav-item ${activeTab === 'products' ? 'active' : ''}`} onClick={() => navigateTo('products')}>Products</span>
-            <span className={`mobile-nav-item ${activeTab === 'services' ? 'active' : ''}`} onClick={() => navigateTo('services')}>Services</span>
-            <span className={`mobile-nav-item ${activeTab === 'solutions' ? 'active' : ''}`} onClick={() => navigateTo('solutions')}>Solutions</span>
-            <span className={`mobile-nav-item ${activeTab === 'downloads' ? 'active' : ''}`} onClick={() => navigateTo('downloads')}>Downloads</span>
-            <span className={`mobile-nav-item ${activeTab === 'documentation' ? 'active' : ''}`} onClick={() => navigateTo('documentation')}>Documentation</span>
-            <span className={`mobile-nav-item ${activeTab === 'about' ? 'active' : ''}`} onClick={() => navigateTo('about')}>About</span>
-            <span className={`mobile-nav-item ${activeTab === 'contact' ? 'active' : ''}`} onClick={() => navigateTo('contact')}>Contact</span>
+          <div className="site-footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#services" onClick={go('services')}>Services</a></li>
+              <li><a href="#solutions" onClick={go('solutions')}>Solutions</a></li>
+              <li><a href="#about" onClick={go('about')}>About Us</a></li>
+              <li><a href="#contact" onClick={go('contact')}>Contact</a></li>
+            </ul>
           </div>
-
-          <div className="mobile-drawer-footer">
-            <button className="btn-primary-accent" style={{ width: '100%', justifyContent: 'center' }} onClick={() => navigateTo('contact')}>
-              <span>Get in Touch</span>
-              <ArrowRight size={15} />
-            </button>
+          <div className="site-footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#downloads" onClick={go('downloads')}>Downloads</a></li>
+              <li><a href="#documentation" onClick={go('documentation')}>Documentation</a></li>
+              <li><a href="mailto:nfyniq@gmail.com"><Mail size={14} /> nfyniq@gmail.com</a></li>
+            </ul>
           </div>
         </div>
-
-        {/* Main Content Area */}
-        <main className="main-content">
-          <div key={activeTab} className="page-transition-wrapper">
-            {renderContent()}
-          </div>
-        </main>
-
-        {/* Global Reusable Product Detail Modal */}
-        {selectedProduct && (
-          <ProductDetailModal
-            product={selectedProduct}
-            onClose={() => setSelectedProduct(null)}
-            onNavigateTab={navigateTo}
-          />
-        )}
-
-        {/* Global Spotlight Search Palette (Ctrl+K / ⌘K) */}
-        <CommandPalette
-          isOpen={isCommandPaletteOpen}
-          onClose={() => setIsCommandPaletteOpen(false)}
-          onNavigateTab={navigateTo}
-          onSelectProduct={(prod) => setSelectedProduct(prod)}
-        />
-
-        {/* Floating Connect with Lab Action Bar */}
-        <FloatingLabBar onNavigateTab={navigateTo} />
-
-        {/* Corporate Universal Footer */}
-        <footer className="footer-corporate">
-          <div className="footer-container">
-            <div className="footer-top-grid">
-              {/* Brand Col */}
-              <div className="footer-col footer-col-brand">
-                <div className="footer-logo" onClick={() => navigateTo('home')}>
-                  <img src={brandMark} alt="" width="24" height="24" />
-                  <span className="footer-brand-title">NfyniQ</span>
-                </div>
-                <p className="footer-brand-bio">
-                  Engineering technology and building custom solutions across desktop software, native mobile apps, web platforms, and embedded microcontrollers.
-                </p>
-                <div className="footer-email-badge">
-                  <Mail size={13} />
-                  <a href="mailto:nfyniq@gmail.com">nfyniq@gmail.com</a>
-                </div>
-              </div>
-
-              {/* Products Col */}
-              <div className="footer-col">
-                <h4 className="footer-col-title">Products</h4>
-                <ul className="footer-links-list">
-                  {productsData.map(prod => (
-                    <li key={prod.id}>
-                      <button 
-                        className="footer-link-btn"
-                        onClick={() => {
-                          setSelectedProduct(prod);
-                        }}
-                      >
-                        {prod.name}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Core Services Col */}
-              <div className="footer-col">
-                <h4 className="footer-col-title">Engineering</h4>
-                <ul className="footer-links-list">
-                  <li><button className="footer-link-btn" onClick={() => navigateTo('services')}>Desktop Software (Qt/C++)</button></li>
-                  <li><button className="footer-link-btn" onClick={() => navigateTo('services')}>Mobile Apps (iOS/Android)</button></li>
-                  <li><button className="footer-link-btn" onClick={() => navigateTo('services')}>Embedded & Edge AI</button></li>
-                  <li><button className="footer-link-btn" onClick={() => navigateTo('services')}>Web Telemetry Portals</button></li>
-                  <li><button className="footer-link-btn" onClick={() => navigateTo('services')}>Hardware & Sensor Integration</button></li>
-                </ul>
-              </div>
-
-              {/* Navigation / Resources Col */}
-              <div className="footer-col">
-                <h4 className="footer-col-title">Navigation</h4>
-                <ul className="footer-links-list">
-                  <li><button className="footer-link-btn" onClick={() => navigateTo('solutions')}>Industry Solutions</button></li>
-                  <li><button className="footer-link-btn" onClick={() => navigateTo('downloads')}>Downloads Hub</button></li>
-                  <li><button className="footer-link-btn" onClick={() => navigateTo('documentation')}>Documentation Deck</button></li>
-                  <li><button className="footer-link-btn" onClick={() => navigateTo('about')}>About Company</button></li>
-                  <li><button className="footer-link-btn" onClick={() => navigateTo('contact')}>Contact & Quotes</button></li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Bottom Copyright Strip */}
-            <div className="footer-bottom-bar">
-              <div className="footer-copyright-text">
-                © {new Date().getFullYear()} NfyniQ Technologies. All rights reserved.
-              </div>
-              <div className="footer-bottom-tags">
-                <span>Desktop</span>
-                <span>•</span>
-                <span>Mobile</span>
-                <span>•</span>
-                <span>Web</span>
-                <span>•</span>
-                <span>Embedded IoT</span>
-              </div>
-            </div>
-          </div>
-        </footer>
-      </div>
-    </>
+        <div className="site-footer-bottom">
+          <p>© {new Date().getFullYear()} NfyniQ Technologies. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
   );
 }
 

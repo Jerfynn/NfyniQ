@@ -1,26 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { productsData } from '../data/productsData';
-import { 
-  Download, 
-  Monitor, 
-  Search, 
-  Sun, 
-  Moon, 
-  CheckCircle, 
-  ArrowRight, 
-  BookOpen, 
-  Music, 
-  Cpu, 
-  FileText, 
-  ShieldCheck, 
-  Terminal, 
-  Sparkles, 
-  ExternalLink,
-  Copy,
-  Check,
-  Layers,
-  HardDrive
-} from 'lucide-react';
+import { Download, Search, CheckCircle, ArrowRight, BookOpen, Music, ShieldCheck, Sparkles, ExternalLink, Copy, Check } from 'lucide-react';
 
 // FUTURISTIC & HIGH-PERFORMANCE DOWNLOADS HUB
 export const Downloads = () => {
@@ -89,12 +69,12 @@ export const Downloads = () => {
 
       {/* Hero Header */}
       <div className="page-header-block" style={{ margin: '0 auto 2.5rem' }}>
-        <div className="section-badge" style={{ background: 'rgba(3, 105, 161, 0.1)', color: 'var(--teal)', borderColor: 'rgba(3, 105, 161, 0.25)' }}>
+        <div className="section-badge" style={{ background: 'var(--surface-2)', color: 'var(--teal)', borderColor: 'var(--border)' }}>
           Release Hub
         </div>
-        <h1 className="page-title">Software Releases & Binaries</h1>
+        <h1 className="page-title">Downloads</h1>
         <p className="page-subtitle">
-          Download self-contained standalone installers, portable runtimes, and deployment packages for Windows, macOS, and Linux.
+          Installers, apps and manuals for every NfyniQ product, for Windows, Android, macOS and Linux.
         </p>
       </div>
 
@@ -244,7 +224,7 @@ export const Downloads = () => {
               <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.5rem', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {selectedChangelog.releaseNotes?.map((note, nIdx) => (
                   <li key={nIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                    <CheckCircle size={15} style={{ color: '#10b981', flexShrink: 0, marginTop: '2px' }} />
+                    <CheckCircle size={15} style={{ color: 'var(--success)', flexShrink: 0, marginTop: '2px' }} />
                     <span>{note}</span>
                   </li>
                 ))}
@@ -288,7 +268,6 @@ export const Downloads = () => {
 export const Documentation = () => {
   const [search, setSearch] = useState('');
   const [activeTopic, setActiveTopic] = useState('sonar-manual');
-  const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
     const savedTopic = sessionStorage.getItem('active-doc-topic');
@@ -299,6 +278,10 @@ export const Documentation = () => {
   }, []);
 
   const docTopics = [
+    // RoboSim Studio
+    { id: 'robosim-manual', label: 'RoboSim Studio: Getting Started', category: 'RoboSim Studio' },
+    { id: 'robosim-code', label: 'Controller Code (Lua)', category: 'RoboSim Studio' },
+
     // NfyniQ Chat
     { id: 'nfyniq-chat-manual', label: 'NfyniQ Chat User Manual', category: 'NfyniQ Chat' },
     { id: 'nfyniq-chat-phones', label: 'Phones (Android & iPhone)', category: 'NfyniQ Chat' },
@@ -336,6 +319,66 @@ export const Documentation = () => {
       // ==========================================
       // SONAR VIEWER / PING VIEWER MANUALS
       // ==========================================
+      case 'robosim-manual':
+        return (
+          <>
+            <h3 className="doc-section-title">RoboSim Studio 1.0.1 — Getting Started</h3>
+            <p>RoboSim Studio is a robot simulation workbench for Windows. Build a scene, add robots, fit sensors, plan routes and run them in physics simulations of land, water and air.</p>
+            <p><a href={`${import.meta.env.BASE_URL}manuals/RoboSim_Studio_1.0.1_User_Manual.pdf`} target="_blank" rel="noopener noreferrer"><strong>Open the complete user manual (PDF, 34 pages)</strong></a></p>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>1. Install</h4>
+            <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>Run <code>RoboSimStudio-1.0.1-Setup.exe</code> and follow the wizard. It needs 64-bit Windows 10 or 11 and OpenGL 3.3 graphics.</li>
+              <li>If Windows shows “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+              <li>Start it from the Start menu, the desktop, or by double-clicking a <code>.rsim</code> project. Your files are kept in <code>Documents\RoboSim</code>.</li>
+            </ol>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>2. Scenes and robots</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li><strong>Land</strong> — flat ground with obstacles: rover and quadcopter.</li>
+              <li><strong>Sea</strong> — 30 m deep with waves and current: surface vehicle, AUV and quadcopter.</li>
+              <li><strong>Pond</strong> — 40 × 30 m fresh-water basin, 2.5 m deep: surface vehicle, AUV and quadcopter.</li>
+            </ul>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>3. Your first run</h4>
+            <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>On the Welcome tab, open an example (for instance <em>Rover obstacle course</em>), or add a robot from the Robots view.</li>
+              <li>Fit sensors from the Components view — the starter code for a rover needs a GPS and an IMU.</li>
+              <li>Plan a route in the Missions view: click on the map to drop waypoints, Esc to finish.</li>
+              <li>Press <kbd>F5</kbd> to run, <kbd>F6</kbd> to pause and <kbd>Shift</kbd>+<kbd>F5</kbd> to stop and reset.</li>
+            </ol>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>4. Driving by hand</h4>
+            <p>In Properties › Control set <strong>Driven by</strong> to <strong>Keyboard</strong>, press <kbd>F5</kbd> and click the 3D view. W A S D drives; hold <kbd>Shift</kbd> for full power. A quadcopter needs an IMU fitted to fly by hand.</p>
+          </>
+        );
+
+      case 'robosim-code':
+        return (
+          <>
+            <h3 className="doc-section-title">RoboSim Studio — Controller Code (Lua)</h3>
+            <p>On <strong>Code</strong>, each robot runs its own <code>controller.lua</code>. RoboSim calls <code>loop(dt)</code> at the robot’s control rate (20 Hz by default, 100 Hz for the quadcopter). The code only knows what the robot’s sensors report.</p>
+            <pre className="doc-code-block">{`function setup()            -- once, when you press Run
+  print("Hello from " .. robot.name)
+end
+
+function loop(dt)           -- at the control rate
+  local gps = sensor("GPS") -- nil if not fitted
+  if gps and gps.fix then
+    actuators.left, actuators.right = 0.5, 0.5
+  end
+end`}</pre>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>Actuator names</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li><strong>Rover:</strong> left, right (−1 to 1)</li>
+              <li><strong>Surface vehicle:</strong> port, starboard (−1 to 1)</li>
+              <li><strong>AUV:</strong> stern, heave_fore, heave_aft, sway_fore, sway_aft (−1 to 1)</li>
+              <li><strong>Quadcopter:</strong> front_left, front_right, rear_left, rear_right (0 to 1)</li>
+            </ul>
+            <p>Thruster robots can use <code>{'allocate{surge, sway, heave, yaw}'}</code> to mix commands onto any thruster layout. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> to check code for errors without running. The full programming interface is in chapter 5 of the PDF manual.</p>
+          </>
+        );
+
       case 'nfyniq-chat-manual':
         return (
           <>
@@ -494,32 +537,32 @@ $ python main.py`}
             <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                 <thead>
-                  <tr style={{ background: 'rgba(3,105,161,0.08)', textAlign: 'left' }}>
-                    <th style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Action</th>
-                    <th style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Gesture</th>
-                    <th style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Description</th>
+                  <tr style={{ background: 'var(--surface-2)', textAlign: 'left' }}>
+                    <th style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Action</th>
+                    <th style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Gesture</th>
+                    <th style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Description</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)', fontWeight: '600' }}>Zoom In / Out</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Mouse Scroll Wheel</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Zooms towards cursor location (0.5x to 5.0x).</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)', fontWeight: '600' }}>Zoom In / Out</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Mouse Scroll Wheel</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Zooms towards cursor location (0.5x to 5.0x).</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)', fontWeight: '600' }}>Pan View</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Left-Click + Drag</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Shifts the radar center across the canvas.</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)', fontWeight: '600' }}>Pan View</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Left-Click + Drag</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Shifts the radar center across the canvas.</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)', fontWeight: '600' }}>Reset View</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Reset Zoom/Pan</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Resets zoom to 1.0x and re-centers the display.</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)', fontWeight: '600' }}>Reset View</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Reset Zoom/Pan</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Resets zoom to 1.0x and re-centers the display.</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)', fontWeight: '600' }}>Clear Buffer</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Clear Scan Buffer</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Wipes historical echoes and restarts fresh scan accumulation.</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)', fontWeight: '600' }}>Clear Buffer</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Clear Scan Buffer</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Wipes historical echoes and restarts fresh scan accumulation.</td>
                   </tr>
                 </tbody>
               </table>
@@ -669,31 +712,31 @@ $ agy-sonar --clear-clutter --smooth 3`}
             <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                 <thead>
-                  <tr style={{ background: 'rgba(3,105,161,0.08)', textAlign: 'left' }}>
-                    <th style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Section</th>
-                    <th style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Description</th>
+                  <tr style={{ background: 'var(--surface-2)', textAlign: 'left' }}>
+                    <th style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Section</th>
+                    <th style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Description</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)', fontWeight: '600' }}>URL Input (Top)</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Paste a video/post URL you wish to download.</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)', fontWeight: '600' }}>URL Input (Top)</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Paste a video/post URL you wish to download.</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)', fontWeight: '600' }}>Analyze Button</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Retrieves video title, duration, available resolutions, and thumbnail.</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)', fontWeight: '600' }}>Analyze Button</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Retrieves video title, duration, available resolutions, and thumbnail.</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)', fontWeight: '600' }}>Format Selector</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Choose Video (MP4), Audio (MP3), or Image.</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)', fontWeight: '600' }}>Format Selector</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Choose Video (MP4), Audio (MP3), or Image.</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)', fontWeight: '600' }}>Resolution Selector</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Pick desired quality (e.g. 1080p, 720p, 480p).</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)', fontWeight: '600' }}>Resolution Selector</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Pick desired quality (e.g. 1080p, 720p, 480p).</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)', fontWeight: '600' }}>Settings (⚙️)</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Import cookies, select custom download directories, and configure themes.</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)', fontWeight: '600' }}>Settings (⚙️)</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Import cookies, select custom download directories, and configure themes.</td>
                   </tr>
                 </tbody>
               </table>
@@ -719,31 +762,31 @@ $ agy-sonar --clear-clutter --smooth 3`}
             <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                 <thead>
-                  <tr style={{ background: 'rgba(3,105,161,0.08)', textAlign: 'left' }}>
-                    <th style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Action</th>
-                    <th style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Keyboard Shortcut</th>
+                  <tr style={{ background: 'var(--surface-2)', textAlign: 'left' }}>
+                    <th style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Action</th>
+                    <th style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Keyboard Shortcut</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Focus URL Box</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}><code>Ctrl + L</code></td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Focus URL Box</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}><code>Ctrl + L</code></td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Analyze URL</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}><code>Enter</code> (in URL box)</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Analyze URL</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}><code>Enter</code> (in URL box)</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Start Download</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}><code>Ctrl + D</code></td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Start Download</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}><code>Ctrl + D</code></td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Open Settings</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}><code>Ctrl + S</code></td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Open Settings</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}><code>Ctrl + S</code></td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}>Cancel Download</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid rgba(13,27,42,0.1)' }}><code>Esc</code></td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Cancel Download</td>
+                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}><code>Esc</code></td>
                   </tr>
                 </tbody>
               </table>
@@ -918,27 +961,6 @@ $ agy-sonar --clear-clutter --smooth 3`}
     }
   };
 
-  const docThemeStyle = darkMode
-    ? {
-        background: '#090d16',
-        color: '#f8fafc',
-        '--border-muted': 'rgba(255,255,255,0.08)',
-        '--text-primary': '#f8fafc',
-        '--text-secondary': '#94a3b8',
-        '--bg-tertiary': '#0d1527',
-        boxShadow: '0 10px 40px rgba(0,0,0,0.5)',
-        borderRadius: '16px',
-        overflow: 'hidden',
-        border: '1px solid rgba(255,255,255,0.1)'
-      }
-    : {
-        background: '#ffffff',
-        color: '#0f172a',
-        borderRadius: '16px',
-        overflow: 'hidden',
-        border: '1px solid rgba(15, 23, 42, 0.06)'
-      };
-
   const categories = [...new Set(docTopics.map(t => t.category))];
 
   return (
@@ -946,10 +968,10 @@ $ agy-sonar --clear-clutter --smooth 3`}
       {/* Header */}
       <div className="doc-deck-header">
         <div>
-          <div className="section-badge" style={{ background: 'rgba(3, 105, 161, 0.2)', color: '#38bdf8', borderColor: 'rgba(56, 189, 248, 0.3)' }}>Technical Knowledge Base</div>
-          <h1 className="page-title" style={{ color: '#f8fafc', margin: '0.25rem 0' }}>Documentation Deck</h1>
-          <p className="page-subtitle" style={{ color: '#94a3b8', margin: 0 }}>
-            Official user manuals, operational workflows, API references, and CLI specifications.
+          <div className="section-badge">Knowledge base</div>
+          <h1 className="page-title" style={{ margin: '0.25rem 0' }}>Documentation</h1>
+          <p className="page-subtitle" style={{ margin: 0 }}>
+            User manuals and setup guides for every NfyniQ product.
           </p>
         </div>
       </div>

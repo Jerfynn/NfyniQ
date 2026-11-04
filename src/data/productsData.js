@@ -17,9 +17,66 @@ import reminderDashboard from '../assets/products/reminder_dashboard.webp';
 import reminderCompanions from '../assets/products/reminder_companions.webp';
 import reminderIcon from '../assets/products/icon_reminder.png';
 
+import robosimRover from '../assets/products/robosim_rover.webp';
+import robosimAuv from '../assets/products/robosim_auv.webp';
+import robosimQuad from '../assets/products/robosim_quad.webp';
+import robosimDesigner from '../assets/products/robosim_designer.webp';
+import robosimSensors from '../assets/products/robosim_sensors.webp';
+
 const RELEASES = 'https://github.com/Jerfynn/NfyniQ/releases/download';
+const BASE = import.meta.env.BASE_URL;
 
 export const productsData = [
+  {
+    id: 'robosim-studio',
+    name: 'RoboSim Studio',
+    isNew: true,
+    accent: '#2F6FB3',
+    tagline: 'Robot Simulation Workbench for Land, Water and Air',
+    shortDesc: 'Build a scene, add robots and sensors, plan missions and test them in physics simulations of rovers, surface vehicles, AUVs and quadcopters.',
+    keyCapability: 'Physics simulation of four vehicle types with twelve sensors, Lua controller code, keyboard driving, fault injection and underwater realism.',
+    category: 'Robotics Simulation',
+    version: 'v1.0.1',
+    badge: 'New Release',
+    image: robosimRover,
+    gallery: [robosimRover, robosimAuv, robosimQuad, robosimDesigner, robosimSensors],
+    overview: 'RoboSim Studio is a robot simulation workspace for Windows. You build a scene, add robots, fit them with sensors, plan their routes and run them in physics simulations of land, water and air: a skid-steer rover, a twin-hull surface vehicle, a torpedo AUV and a quadcopter, in Land, Sea and Pond scenes. Robots are driven either from the keyboard or by their own Lua controller code, which only knows what the robot’s sensors report — just like a real vehicle. Faults, seabed terrain, currents, acoustic modems, USBL positioning and batteries make tests realistic, and you can import your own vehicle model to drive the physics.',
+    features: [
+      'Rover, surface vehicle, AUV and quadcopter in Land, Sea and Pond scenes',
+      'GPS, IMU, magnetometer, DVL, LiDAR, scanning sonar, pressure, temperature, camera, USBL, acoustic modem and battery',
+      'Manual control from the keyboard, or automatic control with a Lua controller per robot',
+      'Mission planning on the map, with starter controllers for every vehicle',
+      'Fault injection: sensors offline, frozen or noisy; thrusters failed, weak or stuck',
+      'Seabed terrain, depth-varying currents, visibility, base station, USBL and acoustic modem',
+      'Vehicle designer: import OBJ, STL, glTF, GLB or URDF and use the model’s shape for physics',
+      'Live SENSORS panel with camera feed and sonar sweep; eight themes and adjustable interface size'
+    ],
+    applications: [
+      'Developing and testing autonomy code before sea or field trials',
+      'AUV navigation with DVL dead reckoning, USBL and acoustic communication',
+      'Checking vehicle designs, thruster layouts and sensor placement',
+      'Teaching robotics, sensors and control in a safe, repeatable way'
+    ],
+    techSpecs: {
+      'Vehicles': 'Rover, surface vehicle, AUV, quadcopter',
+      'Controller language': 'Lua 5.4 (controller.lua per robot)',
+      'Simulation step': '5 ms (200 Hz) with physics sub-steps',
+      'Model import': 'OBJ, STL, glTF, GLB, URDF',
+      'Requirements': 'Windows 10/11 64-bit, OpenGL 3.3 graphics'
+    },
+    downloads: [
+      { name: 'Windows Installer (.exe)', file: 'RoboSimStudio-1.0.1-Setup.exe', size: '8.0 MB', path: `${RELEASES}/robosim-v1.0.1/RoboSimStudio-1.0.1-Setup.exe`, sha256: '44d585e240f47c6ef8c6fdb0567a828a47c79e3409660341407eb2da58762792' },
+      { name: 'User Manual (PDF)', file: 'RoboSim_Studio_1.0.1_User_Manual.pdf', size: '7.9 MB', path: `${BASE}manuals/RoboSim_Studio_1.0.1_User_Manual.pdf` }
+    ],
+    dlTags: ['Windows 10/11 x64', 'Installer', 'OpenGL 3.3'],
+    releaseNotes: [
+      'Interface redesigned along the lines of Visual Studio Code, with DM Sans as the interface font',
+      'Your own vehicle model can drive the physics; OBJ models of any kind import without errors',
+      'Confirmation when exiting with unsaved changes',
+      'Builds on 1.0: seabed terrain, currents, base station, acoustic modem, USBL, batteries and the installer'
+    ],
+    docId: 'robosim-manual'
+  },
   {
     id: 'nfyniq-chat',
     name: 'NfyniQ Chat',
