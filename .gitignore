@@ -29,3 +29,6 @@ dist-ssr
 *.msi
 *.dmg
 *.deb
+
+# Local env, the deploy workflow reads VITE_WEB3FORMS_KEY from repo secrets
+.env
