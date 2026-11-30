@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, CheckCircle, Download, BookOpen, ArrowRight, FileText } from 'lucide-react';
+import { X, CheckCircle, Download, BookOpen, ArrowRight, FileText, History } from 'lucide-react';
 
 const ProductDetailModal = ({ product, onClose, onNavigateTab }) => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -69,6 +69,30 @@ const ProductDetailModal = ({ product, onClose, onNavigateTab }) => {
                   </a>
                 ))}
               </div>
+
+              {product.previousVersions && product.previousVersions.length > 0 && (
+                <details className="modal-older-versions">
+                  <summary><History size={14} /> Older versions</summary>
+                  {product.previousVersions.map((pv) => (
+                    <div key={pv.version} className="modal-older-version">
+                      <div className="modal-older-head">
+                        <strong>Version {pv.version}</strong>
+                        {pv.date && <span>{pv.date}</span>}
+                      </div>
+                      {pv.notes && <p>{pv.notes}</p>}
+                      {pv.downloads.map((dl) => (
+                        <a key={dl.file} href={dl.path} download={dl.file} className="modal-download-link">
+                          <div className="modal-dl-info">
+                            <Download size={15} />
+                            <span>{dl.name}</span>
+                          </div>
+                          <span className="modal-dl-size">{dl.size}</span>
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                </details>
+              )}
 
               <div className="modal-action-buttons">
                 <button

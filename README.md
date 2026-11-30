@@ -3,8 +3,8 @@
 Company website for NfyniQ: products, services, downloads, documentation and contact.
 Live at **https://jerfynn.github.io/NfyniQ/**
 
-Products: **NfyniQ Chat** (new), **Smart Reminder Assistant** (new), Sonar Viewer,
-AI Embedded Studio, NfynDown and NfyniQ Music.
+Products: **NfyniQCUT** (new), **RoboSim Studio 1.2** (new), NfyniQ Chat,
+Smart Reminder Assistant, Sonar Viewer, AI Embedded Studio, NfynDown and NfyniQ Music.
 
 Built with React + Vite. Every push to `main` builds and publishes the site
 automatically through GitHub Actions (`.github/workflows/deploy.yml`).
@@ -43,7 +43,9 @@ must match exactly (dots, not underscores).
 
 | Product | Release tag | File name |
 |---|---|---|
-| RoboSim Studio 1.0.1 | `robosim-v1.0.1` | `RoboSimStudio-1.0.1-Setup.exe` (the PDF manual is already hosted in `public/manuals/`) |
+| NfyniQCUT 0.1.0 | `cut-v0.1.0` | `NfyniQCUT-0.1.0-setup.exe` |
+| RoboSim Studio 1.2 | `robosim-v1.2` | `RoboSimStudio-1.2-Setup.exe` **and** `RoboSimStudio-1.2-win64-portable.zip` (the PDF manual is in `public/manuals/`) |
+| RoboSim Studio 1.0.1 (older version) | `robosim-v1.0.1` | `RoboSimStudio-1.0.1-Setup.exe` (the PDF manual is already hosted in `public/manuals/`) |
 | NfyniQ Chat 2.2 | `chat-v2.2.0` | `NfyniQ-Chat-Setup-2.2.0.exe` **and** `NfyniQ-Chat-2.2.0.apk` (both in the same release) |
 | Smart Reminder Assistant | `reminder-v1.2.0` | `Smart-Reminder-Assistant-Setup-1.2.0.exe` |
 | Sonar Viewer, AI Embedded Studio, NfynDown, NfyniQ Music | `v1.0.0` | `SonarViewer_Setup.exe`, `sonarviewer-macos-app.zip`, `sonarviewer-linux-deb.zip`, `AI_Embedded_Studio.exe`, `NfynDown.exe`, `NfyniQ_Music_Setup.exe` |
@@ -56,6 +58,8 @@ Repo → **Releases** → **Draft a new release** → Choose a tag → type the 
 Or with the GitHub CLI:
 
 ```bash
+gh release create cut-v0.1.0 NfyniQCUT-0.1.0-setup.exe --repo Jerfynn/NfyniQ --title "NfyniQCUT 0.1.0"
+gh release create robosim-v1.2 RoboSimStudio-1.2-Setup.exe RoboSimStudio-1.2-win64-portable.zip --repo Jerfynn/NfyniQ --title "RoboSim Studio 1.2"
 gh release create robosim-v1.0.1 RoboSimStudio-1.0.1-Setup.exe --repo Jerfynn/NfyniQ --title "RoboSim Studio 1.0.1"
 gh release create chat-v2.2.0 NfyniQ-Chat-Setup-2.2.0.exe NfyniQ-Chat-2.2.0.apk --repo Jerfynn/NfyniQ --title "NfyniQ Chat 2.2.0"
 gh release create reminder-v1.2.0 Smart-Reminder-Assistant-Setup-1.2.0.exe --repo Jerfynn/NfyniQ --title "Smart Reminder Assistant 1.2.0"

@@ -22,58 +22,130 @@ import robosimAuv from '../assets/products/robosim_auv.webp';
 import robosimQuad from '../assets/products/robosim_quad.webp';
 import robosimDesigner from '../assets/products/robosim_designer.webp';
 import robosimSensors from '../assets/products/robosim_sensors.webp';
+import robosimElectronics from '../assets/products/robosim12_electronics.webp';
+import robosimFirmware from '../assets/products/robosim12_firmware.webp';
+import robosimHarbour from '../assets/products/robosim12_harbour.webp';
+import robosimWarehouse from '../assets/products/robosim12_warehouse.webp';
+import robosimAuv12 from '../assets/products/robosim12_auv.webp';
+import robosimBuilder from '../assets/products/robosim12_builder.webp';
+import robosimMission from '../assets/products/robosim12_mission.webp';
+
+import cutEditor from '../assets/products/nfyniqcut_editor.webp';
+import cutEffects from '../assets/products/nfyniqcut_effects.webp';
+import cutMixer from '../assets/products/nfyniqcut_mixer.webp';
 
 const RELEASES = 'https://github.com/Jerfynn/NfyniQ/releases/download';
 const BASE = import.meta.env.BASE_URL;
 
 export const productsData = [
   {
+    id: 'nfyniq-cut',
+    name: 'NfyniQCUT',
+    isNew: true,
+    accent: '#3B82F6',
+    tagline: 'Free Video Editor for Windows',
+    shortDesc: 'A multi-track video editor with a GPU preview, keyframes, 82 effects, animations, transitions, an audio mixer and MP4 export. Every feature is free.',
+    keyCapability: 'Multi-track timeline with ripple editing, a WebGPU preview, keyframes, effects and a mixer, exported to MP4 with hardware encoders when your PC has them.',
+    category: 'Video Editing',
+    version: 'v0.1.0',
+    badge: 'First Release',
+    image: cutEditor,
+    gallery: [cutEditor, cutEffects, cutMixer],
+    overview: 'NfyniQCUT is a free video editor for Windows. Import video, photos and audio, arrange them on a multi-track timeline, and see the result in a real-time GPU preview. Add titles, effects, animations, filter looks and transitions, animate any property with keyframes, balance the sound in the mixer, then export an MP4. Export picks the fastest encoder your PC has (NVENC, Quick Sync, AMF or Media Foundation) and falls back on its own. FFmpeg is bundled, so there is nothing else to install.',
+    features: [
+      'Multi-track timeline: move, trim, split, snap, copy and paste, multi-select and ripple editing',
+      'Real-time WebGPU preview with position, scale, rotation, opacity and colour adjustments',
+      'Keyframes for position, scale, rotation, opacity, brightness, contrast, saturation and volume',
+      '82 effect presets in 8 categories, with live thumbnails rendered on the selected clip',
+      '42 in animations, 42 out animations and 25 loops; 12 filter looks; 6 transitions',
+      'Text with 8 style presets, fonts, outline, background box and shadow',
+      'Audio waveforms on the timeline and a mixer with volume, pan, mute, solo and meters',
+      'Unlimited undo, .nqproj projects, and .nqpack packages to share an edit with its media'
+    ],
+    applications: [
+      'YouTube videos, reels and shorts (16:9, 9:16, 1:1 and 4:5 frame sizes)',
+      'Project demos and screen recordings with titles and transitions',
+      'Quick cuts of event, travel and family footage',
+      'Learning to edit without a subscription'
+    ],
+    techSpecs: {
+      'Built with': 'Electron, React and TypeScript',
+      'Preview': 'WebGPU compositor (WGSL shaders), hardware video decoding',
+      'Export': 'MP4 (H.264 + AAC) via NVENC, Quick Sync, AMF or Media Foundation',
+      'Media engine': 'FFmpeg 9.1 (LGPL build, bundled)',
+      'Supported OS': 'Windows 10/11 (x64)'
+    },
+    downloads: [
+      { name: 'Windows Installer (.exe)', file: 'NfyniQCUT-0.1.0-setup.exe', size: '165.3 MB', path: `${RELEASES}/cut-v0.1.0/NfyniQCUT-0.1.0-setup.exe` }
+    ],
+    dlTags: ['Windows 10/11 x64', 'Installer', 'Free'],
+    releaseNotes: [
+      'First public release',
+      'Multi-track timeline with ripple editing, keyframes and unlimited undo',
+      'Effects, animations, filter looks, transitions, text and an audio mixer',
+      'MP4 export with automatic hardware encoder selection'
+    ],
+    docId: 'nfyniqcut-manual'
+  },
+  {
     id: 'robosim-studio',
     name: 'RoboSim Studio',
     isNew: true,
     accent: '#2F6FB3',
     tagline: 'Robot Simulation Workbench for Land, Water and Air',
-    shortDesc: 'Build a scene, add robots and sensors, plan missions and test them in physics simulations of rovers, surface vehicles, AUVs and quadcopters.',
-    keyCapability: 'Physics simulation of four vehicle types with twelve sensors, Lua controller code, keyboard driving, fault injection and underwater realism.',
+    shortDesc: 'Program robots in Lua or in ESP32 firmware on a simulated electronics bench, then test them in physics simulations on land, in water and in the air.',
+    keyCapability: 'Ten vehicle types in seven scenes, Lua controllers or Arduino-ESP32 firmware on a wired electronics bench, fault injection and underwater realism.',
     category: 'Robotics Simulation',
-    version: 'v1.0.1',
+    version: 'v1.2.0',
     badge: 'New Release',
-    image: robosimRover,
-    gallery: [robosimRover, robosimAuv, robosimQuad, robosimDesigner, robosimSensors],
-    overview: 'RoboSim Studio is a robot simulation workspace for Windows. You build a scene, add robots, fit them with sensors, plan their routes and run them in physics simulations of land, water and air: a skid-steer rover, a twin-hull surface vehicle, a torpedo AUV and a quadcopter, in Land, Sea and Pond scenes. Robots are driven either from the keyboard or by their own Lua controller code, which only knows what the robot’s sensors report — just like a real vehicle. Faults, seabed terrain, currents, acoustic modems, USBL positioning and batteries make tests realistic, and you can import your own vehicle model to drive the physics.',
+    image: robosimElectronics,
+    gallery: [robosimElectronics, robosimHarbour, robosimWarehouse, robosimAuv12, robosimBuilder, robosimFirmware, robosimMission, robosimRover, robosimQuad],
+    overview: 'RoboSim Studio is a robot simulation workspace for Windows. You build a scene, add robots, fit them with sensors and run them in physics simulations of land, water and air. A robot knows only what its sensors report. Drive it from the keyboard, program it with a Lua controller, or, new in 1.2, wire it up on an electronics bench with an ESP32 and real sensor modules and run Arduino-ESP32 firmware that reads the simulated sensors and drives the thrusters through ESCs. Seabed terrain, currents, acoustic modems, USBL positioning, batteries and fault injection make the tests realistic.',
     features: [
-      'Rover, surface vehicle, AUV and quadcopter in Land, Sea and Pond scenes',
-      'GPS, IMU, magnetometer, DVL, LiDAR, scanning sonar, pressure, temperature, camera, USBL, acoustic modem and battery',
-      'Manual control from the keyboard, or automatic control with a Lua controller per robot',
-      'Mission planning on the map, with starter controllers for every vehicle',
-      'Fault injection: sensors offline, frozen or noisy; thrusters failed, weak or stuck',
-      'Seabed terrain, depth-varying currents, visibility, base station, USBL and acoustic modem',
-      'Vehicle designer: import OBJ, STL, glTF, GLB or URDF and use the model’s shape for physics',
-      'Live SENSORS panel with camera feed and sonar sweep; eight themes and adjustable interface size'
+      'Ten vehicles: rover, surface vehicle, AUV, quadcopter, warehouse robot, forklift, car, Otter USV, rudder boat and underwater glider',
+      'Seven scenes: Land, Sea, Pond, Warehouse, Harbour, Deep ocean and City',
+      'Electronics bench: ESP32 DevKit V1 and 17 parts (battery, ESCs, servo, IMU, compass, depth, GPS, sonar, leak sensor and more)',
+      'Arduino-ESP32 firmware on two simulated cores with FreeRTOS tasks, queues, semaphores and interrupts',
+      'Electrical rules check from a DC solution of the circuit: over-voltage, shorts, I2C conflicts, missing grounds',
+      'Serial monitor, decoded I2C/UART bus view and a logic analyser',
+      'Lua controllers, keyboard driving, mission planning and fault injection',
+      'Vehicle builder with mount points; import OBJ, STL, glTF, GLB or URDF and use the model’s shape for physics'
     ],
     applications: [
-      'Developing and testing autonomy code before sea or field trials',
+      'Developing and testing autonomy code and firmware before sea or field trials',
+      'Learning embedded electronics: wiring, power, I2C, UART, PWM and FreeRTOS',
       'AUV navigation with DVL dead reckoning, USBL and acoustic communication',
-      'Checking vehicle designs, thruster layouts and sensor placement',
       'Teaching robotics, sensors and control in a safe, repeatable way'
     ],
     techSpecs: {
-      'Vehicles': 'Rover, surface vehicle, AUV, quadcopter',
-      'Controller language': 'Lua 5.4 (controller.lua per robot)',
-      'Simulation step': '5 ms (200 Hz) with physics sub-steps',
+      'Vehicles': '10 (land, surface, underwater and air)',
+      'Programming': 'Lua 5.4 controllers, or Arduino-ESP32 C++ firmware',
+      'Electronics': 'ESP32 DevKit V1 + 17 parts, electrical rules check',
       'Model import': 'OBJ, STL, glTF, GLB, URDF',
       'Requirements': 'Windows 10/11 64-bit, OpenGL 3.3 graphics'
     },
     downloads: [
-      { name: 'Windows Installer (.exe)', file: 'RoboSimStudio-1.0.1-Setup.exe', size: '8.0 MB', path: `${RELEASES}/robosim-v1.0.1/RoboSimStudio-1.0.1-Setup.exe` },
-      { name: 'User Manual (PDF)', file: 'RoboSim_Studio_1.0.1_User_Manual.pdf', size: '7.9 MB', path: `${BASE}manuals/RoboSim_Studio_1.0.1_User_Manual.pdf` }
+      { name: 'Windows Installer (.exe)', file: 'RoboSimStudio-1.2-Setup.exe', size: '6.5 MB', path: `${RELEASES}/robosim-v1.2/RoboSimStudio-1.2-Setup.exe` },
+      { name: 'Portable (.zip, no install)', file: 'RoboSimStudio-1.2-win64-portable.zip', size: '7.6 MB', path: `${RELEASES}/robosim-v1.2/RoboSimStudio-1.2-win64-portable.zip` },
+      { name: 'User Manual (PDF)', file: 'RoboSim_Studio_1.2_User_Manual.pdf', size: '5.4 MB', path: `${BASE}manuals/RoboSim_Studio_1.2_User_Manual.pdf` }
     ],
-    dlTags: ['Windows 10/11 x64', 'Installer', 'OpenGL 3.3'],
+    dlTags: ['Windows 10/11 x64', 'Installer or portable', 'OpenGL 3.3'],
     releaseNotes: [
-      'Interface redesigned along the lines of Visual Studio Code, with DM Sans as the interface font',
-      'Your own vehicle model can drive the physics; OBJ models of any kind import without errors',
-      'Confirmation when exiting with unsaved changes',
-      'Builds on 1.0: seabed terrain, currents, base station, acoustic modem, USBL, batteries and the installer'
+      'Electronics bench with an ESP32 and 17 parts, wired to the vehicle’s thrusters and sensors',
+      'Arduino-ESP32 firmware with FreeRTOS, plus serial monitor, bus and logic views',
+      'Vehicle packages (.rsvpkg) and ESP32 AUV and rover examples',
+      'From 1.1: Warehouse, Harbour, Deep ocean and City scenes, and six new vehicles'
+    ],
+    previousVersions: [
+      {
+        version: '1.0.1',
+        date: 'November 2026',
+        notes: 'Four vehicles in Land, Sea and Pond scenes, Lua controllers, seabed terrain, USBL, acoustic modem and batteries.',
+        downloads: [
+          { name: 'Windows Installer (.exe)', file: 'RoboSimStudio-1.0.1-Setup.exe', size: '7.6 MB', path: `${RELEASES}/robosim-v1.0.1/RoboSimStudio-1.0.1-Setup.exe` },
+          { name: 'User Manual (PDF)', file: 'RoboSim_Studio_1.0.1_User_Manual.pdf', size: '7.6 MB', path: `${BASE}manuals/RoboSim_Studio_1.0.1_User_Manual.pdf` }
+        ]
+      }
     ],
     docId: 'robosim-manual'
   },

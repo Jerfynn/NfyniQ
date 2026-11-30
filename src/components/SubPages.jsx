@@ -164,6 +164,29 @@ export const Downloads = () => {
                   </a>
                   </React.Fragment>
                 ))}
+
+                {prod.previousVersions && prod.previousVersions.length > 0 && (
+                  <details className="dl-older-versions">
+                    <summary>Older versions</summary>
+                    {prod.previousVersions.map((pv) => (
+                      <div key={pv.version} className="dl-older-version">
+                        <span className="dl-section-label">Version {pv.version}{pv.date ? ` · ${pv.date}` : ''}</span>
+                        {pv.downloads.map((dl) => (
+                          <a key={dl.file} href={dl.path} className="dl-direct-package-btn">
+                            <div className="dl-pkg-info">
+                              <Download size={15} className="dl-pkg-ico" />
+                              <div className="dl-pkg-names">
+                                <span className="dl-pkg-platform">{dl.name}</span>
+                                <span className="dl-pkg-filename">{dl.file}</span>
+                              </div>
+                            </div>
+                            <span className="dl-pkg-size">{dl.size}</span>
+                          </a>
+                        ))}
+                      </div>
+                    ))}
+                  </details>
+                )}
               </div>
 
               {/* Card Footer Actions */}
@@ -245,9 +268,14 @@ export const Documentation = () => {
   }, []);
 
   const docTopics = [
+    // NfyniQCUT
+    { id: 'nfyniqcut-manual', label: 'NfyniQCUT: Getting Started', category: 'NfyniQCUT' },
+    { id: 'nfyniqcut-shortcuts', label: 'Keyboard Shortcuts', category: 'NfyniQCUT' },
+
     // RoboSim Studio
     { id: 'robosim-manual', label: 'RoboSim Studio: Getting Started', category: 'RoboSim Studio' },
     { id: 'robosim-code', label: 'Controller Code (Lua)', category: 'RoboSim Studio' },
+    { id: 'robosim-electronics', label: 'Electronics & ESP32 Firmware', category: 'RoboSim Studio' },
 
     // NfyniQ Chat
     { id: 'nfyniq-chat-manual', label: 'NfyniQ Chat User Manual', category: 'NfyniQ Chat' },
@@ -289,13 +317,13 @@ export const Documentation = () => {
       case 'robosim-manual':
         return (
           <>
-            <h3 className="doc-section-title">RoboSim Studio 1.0.1 — Getting Started</h3>
-            <p>RoboSim Studio is a robot simulation workbench for Windows. Build a scene, add robots, fit sensors, plan routes and run them in physics simulations of land, water and air.</p>
-            <p><a href={`${import.meta.env.BASE_URL}manuals/RoboSim_Studio_1.0.1_User_Manual.pdf`} target="_blank" rel="noopener noreferrer"><strong>Open the complete user manual (PDF, 34 pages)</strong></a></p>
+            <h3 className="doc-section-title">RoboSim Studio 1.2 — Getting Started</h3>
+            <p>RoboSim Studio is a robot simulation workbench for Windows. Build a scene, add robots, fit sensors, plan routes and run them in physics simulations of land, water and air. Program them in Lua, or in ESP32 firmware on a simulated electronics bench.</p>
+            <p><a href={`${import.meta.env.BASE_URL}manuals/RoboSim_Studio_1.2_User_Manual.pdf`} target="_blank" rel="noopener noreferrer"><strong>Open the complete user manual (PDF, 44 pages)</strong></a></p>
 
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>1. Install</h4>
             <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
-              <li>Run <code>RoboSimStudio-1.0.1-Setup.exe</code> and follow the wizard. It needs 64-bit Windows 10 or 11 and OpenGL 3.3 graphics.</li>
+              <li>Run <code>RoboSimStudio-1.2-Setup.exe</code> and follow the wizard, or unzip <code>RoboSimStudio-1.2-win64-portable.zip</code> and run <code>RoboSimStudio.exe</code> without installing. It needs 64-bit Windows 10 or 11 and OpenGL 3.3 graphics.</li>
               <li>If Windows shows “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
               <li>Start it from the Start menu, the desktop, or by double-clicking a <code>.rsim</code> project. Your files are kept in <code>Documents\RoboSim</code>.</li>
             </ol>
@@ -305,7 +333,12 @@ export const Documentation = () => {
               <li><strong>Land</strong> — flat ground with obstacles: rover and quadcopter.</li>
               <li><strong>Sea</strong> — 30 m deep with waves and current: surface vehicle, AUV and quadcopter.</li>
               <li><strong>Pond</strong> — 40 × 30 m fresh-water basin, 2.5 m deep: surface vehicle, AUV and quadcopter.</li>
+              <li><strong>Warehouse</strong> — indoors with racks and pallets, no GPS: warehouse robot and forklift (wheel odometry for navigation).</li>
+              <li><strong>Harbour</strong> — quay, pier, moored ships, channel buoys, containers and a crane.</li>
+              <li><strong>Deep ocean</strong> — 400 m deep with swell, a strong surface current and a thermocline.</li>
+              <li><strong>City</strong> — crossroads, buildings, parked cars, crossings and street lamps.</li>
             </ul>
+            <p>Ten vehicles: rover, surface vehicle, AUV, quadcopter, warehouse robot, forklift, car, Otter USV, rudder boat and underwater glider. Each has its own physics, starter code and keyboard keys.</p>
 
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>3. Your first run</h4>
             <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
@@ -317,6 +350,92 @@ export const Documentation = () => {
 
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>4. Driving by hand</h4>
             <p>In Properties › Control set <strong>Driven by</strong> to <strong>Keyboard</strong>, press <kbd>F5</kbd> and click the 3D view. W A S D drives; hold <kbd>Shift</kbd> for full power. A quadcopter needs an IMU fitted to fly by hand.</p>
+          </>
+        );
+
+      case 'robosim-electronics':
+        return (
+          <>
+            <h3 className="doc-section-title">RoboSim Studio — Electronics &amp; ESP32 Firmware</h3>
+            <p>New in 1.2. Every vehicle has an electronics bench (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>) with an ESP32 DevKit V1 and 17 parts: LiPo battery, buck converter, AMS1117, ESC + thruster, servo, TB6612 motor driver, MPU-6050, QMC5883L, MS5837-30BA, NEO-6M GPS, INA219, HC-SR04, leak sensor, LED, resistor, button and potentiometer.</p>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>1. Wire it</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>Drag pins together to wire them. ESCs, servos and motor drivers link to the vehicle’s actuators; sensor modules link to its sensors.</li>
+              <li>The PROBLEMS tab runs an electrical rules check from a DC solution of the circuit: unpowered or over-voltage parts, 5 V on 3.3 V pins, shorts, missing common ground, swapped SDA/SCL, I2C address conflicts and more.</li>
+            </ul>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>2. Write the firmware</h4>
+            <p>Open <code>firmware.ino</code> with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>. It is Arduino-ESP32 C++ running on two simulated cores with FreeRTOS: tasks pinned to cores, priorities, delays, semaphores, mutexes, queues, notifications and interrupts. LEDC PWM, ESP32Servo, Wire, Serial, analogRead and pulseIn are supported. A crash prints a Guru Meditation with the line number and reboots, like the real chip.</p>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>3. Run it</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>Set <strong>Driven by</strong> to <strong>Firmware (ESP32)</strong> and press Run. The firmware reads the simulated sensors through the device models and drives the vehicle through its ESCs.</li>
+              <li>Watch the SERIAL MONITOR, decoded I2C/UART traffic in BUS, and GPIO levels and PWM pulses in LOGIC. Hover a pin for its live voltage.</li>
+              <li>Try the examples: ESP32 AUV (five ESCs, IMU, compass, depth, GPS, leak sensor; dives to 1.5 m and cruises) and ESP32 Rover (TB6612 and HC-SR04; avoids walls).</li>
+            </ul>
+            <p>Export a whole vehicle (design, sensors, electronics and firmware) as one <code>.rsvpkg</code> package to share it.</p>
+          </>
+        );
+
+      case 'nfyniqcut-manual':
+        return (
+          <>
+            <h3 className="doc-section-title">NfyniQCUT 0.1 — Getting Started</h3>
+            <p>NfyniQCUT is a free video editor for Windows. Every feature is free.</p>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>1. Install</h4>
+            <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>Run <code>NfyniQCUT-0.1.0-setup.exe</code> and choose where to install it. FFmpeg is included.</li>
+              <li>If Windows shows “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+            </ol>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>2. Your first edit</h4>
+            <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>Click <strong>New Project</strong>, name it and pick a frame size (16:9, 9:16, 1:1, 4:5 or 4K) and frame rate.</li>
+              <li>Import video, photos and audio with <strong>Import</strong> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) or drag them in from Explorer.</li>
+              <li>Double-click a media item, or drag it, to put it on the timeline. Drag clips to move them, drag their edges to trim, press <kbd>S</kbd> to split.</li>
+              <li>Select a clip to change it in Properties: position, scale, rotation, opacity, colour, speed and volume. Click the ◆ next to a value to keyframe it.</li>
+              <li>Add titles from the Text tab (or press <kbd>T</kbd>), and effects, animations, filter looks and transitions from their tabs.</li>
+            </ol>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>3. Sound</h4>
+            <p>Audio clips show their waveform. Open the <strong>Mixer</strong> (<kbd>M</kbd>) for per-track volume, pan, mute and solo with live meters, plus a master fader.</p>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>4. Export</h4>
+            <p>Press <strong>Export</strong> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) to make an MP4 (H.264 + AAC). In Auto mode it uses NVENC, Quick Sync or AMF when your graphics card has them, then Media Foundation.</p>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>5. Projects</h4>
+            <p>Projects are saved as <code>.nqproj</code> files, with unlimited undo while you work. <strong>File → Share Project</strong> makes one <code>.nqpack</code> file with the project and all its media, so someone else can open your edit.</p>
+          </>
+        );
+
+      case 'nfyniqcut-shortcuts':
+        return (
+          <>
+            <h3 className="doc-section-title">NfyniQCUT — Keyboard Shortcuts</h3>
+            <p>Press <kbd>F1</kbd> in the app to see this list.</p>
+            <pre className="doc-code-block">{`Space            Play / pause
+S                Split at playhead
+Delete           Delete selected clip
+Shift+Del        Ripple delete
+Left / Right     Previous / next frame (Shift = 1 second)
+Home             Go to start
+Ctrl+Z / Ctrl+Y  Undo / redo
+Ctrl+S           Save (Ctrl+Shift+S = save as)
+Ctrl+O           Open project
+Ctrl+I           Import media
+Ctrl+E           Export
+Ctrl+D           Duplicate selection
+Ctrl+C / X / V   Copy / cut / paste at playhead
+Ctrl+Shift+V     Paste insert
+Ctrl+A           Select all clips
+R                Toggle ripple edit mode
+T                Add text at playhead
+N                Toggle snapping
+M                Toggle audio mixer
+Ctrl+wheel       Zoom timeline
+Shift+wheel      Scroll timeline`}</pre>
           </>
         );
 

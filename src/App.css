@@ -4791,3 +4791,56 @@
     right: 0;
   }
 }
+
+/* Older versions (downloads page and product details) */
+.dl-older-versions,
+.modal-older-versions {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 12px;
+}
+.modal-older-versions { margin-bottom: 1rem; }
+.dl-older-versions > summary,
+.modal-older-versions > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 0;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  list-style: none;
+}
+.dl-older-versions > summary::-webkit-details-marker,
+.modal-older-versions > summary::-webkit-details-marker { display: none; }
+.dl-older-versions > summary::after,
+.modal-older-versions > summary::after {
+  content: '▸';
+  margin-left: auto;
+  transition: transform 0.15s;
+}
+.dl-older-versions[open] > summary::after,
+.modal-older-versions[open] > summary::after { transform: rotate(90deg); }
+.dl-older-versions > summary:hover,
+.modal-older-versions > summary:hover { color: var(--text-primary); }
+.dl-older-version,
+.modal-older-version {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0 12px;
+}
+.modal-older-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+.modal-older-head span { color: var(--text-muted); }
+.modal-older-version p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
