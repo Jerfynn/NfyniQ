@@ -448,7 +448,7 @@ Shift+wheel      Scroll timeline`}</pre>
             <p>NfyniQ SmartBMS reads and configures lithium battery BMS boards over Bluetooth Low Energy.</p>
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>1. Install</h4>
             <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
-              <li>Download <code>NfyniQ-SmartBMS-1.0.0.apk</code> on your phone (Android 8.0 or newer) and open it. Allow installs from your browser if Android asks.</li>
+              <li>Download <code>NfyniQ-SmartBMS-1.0.1.apk</code> on your phone (Android 8.0 or newer) and open it. If you installed version 1.0.0, uninstall it first. Allow installs from your browser if Android asks.</li>
               <li>Open the app and tap <strong>Allow Bluetooth access</strong>. Turn on Bluetooth (and Location on older Android versions).</li>
             </ol>
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>2. Connect</h4>
@@ -480,7 +480,7 @@ Shift+wheel      Scroll timeline`}</pre>
             </ul>
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>2. Install</h4>
             <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
-              <li>Copy <code>NfyniQ-Cam-1.0.0.apk</code> to the G20 and install it.</li>
+              <li>Copy <code>NfyniQ-Cam-1.0.1.apk</code> to the G20 and install it. If version 1.0.0 is installed, uninstall it first.</li>
               <li>Open the app, tap <strong>SETTINGS</strong>, choose the camera model and check the IP address, then <strong>SAVE</strong>. The start screen shows when the link, ONVIF and video are up.</li>
             </ol>
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>3. Use</h4>

@@ -165,7 +165,7 @@ export const productsData = [
     shortDesc: 'Monitor and configure lithium battery BMS boards over Bluetooth: live pack and cell data, charts, switches, protection limits and CSV logs.',
     keyCapability: 'Auto-detects JBD, Daly, JK and Webber BMS boards over Bluetooth LE and shows live pack, cell and temperature data.',
     category: 'Battery & Energy',
-    version: 'v1.0.0',
+    version: 'v1.0.1',
     badge: 'Android',
     image: smartbmsStatus,
     gallery: [smartbmsStatus, smartbmsSettings],
@@ -192,11 +192,12 @@ export const productsData = [
       'Supported OS': 'Android 8.0 or newer'
     },
     downloads: [
-      { name: 'Android App (.apk)', file: 'NfyniQ-SmartBMS-1.0.0.apk', size: '1.4 MB', path: `${RELEASES}/smartbms-v1.0.0/NfyniQ-SmartBMS-1.0.0.apk` }
+      { name: 'Android App (.apk)', file: 'NfyniQ-SmartBMS-1.0.1.apk', size: '1.4 MB', path: `${RELEASES}/smartbms-v1.0.1/NfyniQ-SmartBMS-1.0.1.apk` }
     ],
     dlTags: ['Android 8.0+', 'Bluetooth LE', 'Demo mode'],
     releaseNotes: [
-      'First release as NfyniQ SmartBMS',
+      'Signed with the permanent NfyniQ release key, so later versions install over it',
+      'If you installed 1.0.0, uninstall it first (it used a temporary key)',
       'JBD, Daly, JK and Webber protocols with auto-detection',
       'Charts, switches, protection limits and CSV logging',
       'Demo battery and raw data console'
@@ -212,7 +213,7 @@ export const productsData = [
     shortDesc: 'Live RTSP video, pan-tilt-zoom control, patrol, target tracking and recording for PTZ cameras on the Skydroid G20 ground controller.',
     keyCapability: 'Low-latency RTSP video with on-screen, stick or gamepad PTZ control, presets, patrol and visual target tracking.',
     category: 'Cameras & Drones',
-    version: 'v1.0.0',
+    version: 'v1.0.1',
     badge: 'Android',
     image: camStart,
     gallery: [camStart, camSettings],
@@ -239,11 +240,12 @@ export const productsData = [
       'Supported OS': 'Android 10 or newer (ARM)'
     },
     downloads: [
-      { name: 'Android App (.apk)', file: 'NfyniQ-Cam-1.0.0.apk', size: '90.7 MB', path: `${RELEASES}/cam-v1.0.0/NfyniQ-Cam-1.0.0.apk` }
+      { name: 'Android App (.apk)', file: 'NfyniQ-Cam-1.0.1.apk', size: '90.7 MB', path: `${RELEASES}/cam-v1.0.1/NfyniQ-Cam-1.0.1.apk` }
     ],
     dlTags: ['Android 10+', 'Skydroid G20', 'RTSP'],
     releaseNotes: [
-      'First release as NfyniQ Cam',
+      'Signed with the permanent NfyniQ release key, so later versions install over it',
+      'If you installed 1.0.0, uninstall it first (it used a temporary key)',
       'RTSP video, PTZ control, presets and patrol',
       'Visual target tracking and recording',
       'Stream sharing over the G20 hotspot'
