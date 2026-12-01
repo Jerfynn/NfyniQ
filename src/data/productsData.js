@@ -252,35 +252,34 @@ export const productsData = [
   {
     id: 'sonar-viewer',
     name: 'Sonar Viewer',
-    tagline: 'Hydro-Acoustic Scanning & Bathymetric Imaging Suite',
-    shortDesc: 'Professional 360° underwater acoustic visualizer, bathymetric seabed mapping, and real-time transducer tracking software.',
-    keyCapability: 'Real-time 360° hydro-acoustic echo capture with dynamic noise filters and multi-device telemetry.',
+    tagline: 'Desktop Viewer for the Ping360 Scanning Sonar',
+    shortDesc: 'Connect to a Blue Robotics Ping360 over Ethernet, watch the live 360° sweep, set range, gain and sector, and record every scan to CSV.',
+    keyCapability: 'Finds Ping360 sonars on the network, draws the live polar sweep, marks the nearest obstacle and logs raw scans to CSV.',
     category: 'Marine & Acoustic Systems',
-    version: 'v1.2.3',
-    badge: 'Marine Grade',
+    version: 'v1.0.0',
+    badge: 'Ping360',
     image: sonarRadar,
     gallery: [sonarRadar, sonarDashboard],
-    overview: 'Sonar Viewer is an advanced bathymetric and acoustic scanning workstation engineered for hydro-acoustic sensors, sub-sea mapping arrays, and marine research vessels. It processes real-time transducer pulse telemetry over serial and TCP/IP interfaces, rendering high-precision 360° polar radar scans with configurable sector sweeps, receiver gain curves, and digital thermocline noise-cancellation filters.',
+    overview: 'Sonar Viewer is a desktop app for the Blue Robotics Ping360 scanning sonar. It finds sonars on the local network (or connects to an IP address you type), then draws the live 360° polar sweep. You can change the range, receiver gain, step angle, colour palette and scan sector while it runs. It marks the nearest strong echo as an obstacle, records each scan with its raw samples to a CSV file, and saves screenshots. A built-in simulator lets you try the interface without a sonar.',
     features: [
-      'Circular 360° hydro-acoustic polar sweep visualizer with configurable sector limits',
-      'Real-time receiver gain calibration and variable range scale adjustments (10m to 1000m)',
-      'Multi-device discovery dashboard with IP/Port manual connections and live replay',
-      'Digital thermocline and sea-surface clutter cancellation filter pipelines',
-      'Acoustic echo intensity heatmaps and screenshot / data logging utilities',
-      'High-throughput WebSocket ping streaming server for third-party integrations'
+      'Finds Ping360 sonars on the network by UDP broadcast, or connect manually by IP and port',
+      'Live 360° polar sweep with range rings, zoom and pan',
+      'Range from 2 to 30 m, receiver gain, and step angles from 0.9° to 7.2°',
+      'Sector scanning between a start and end angle, plus pause and resume',
+      'Five colour palettes: Amber, Viridis, Copper, Flame and Grayscale',
+      'Nearest-obstacle readout that ignores the transmit pulse',
+      'Records timestamp, angle, range, gain, obstacle distance and raw samples to CSV; PNG screenshots'
     ],
     applications: [
-      'Sub-sea pipeline inspections and underwater cabling path surveys',
-      'Bathymetric seabed topography mapping and obstacle avoidance',
-      'Hydrophone array sensor calibration and acoustic telemetry monitoring',
-      'Autonomous Underwater Vehicle (AUV) & ROV navigation support'
+      'Checking a Ping360 on the bench or in a test tank',
+      'Watching for obstacles around an ROV or AUV',
+      'Collecting raw sonar data for later analysis in Python, MATLAB or Excel'
     ],
     techSpecs: {
-      'Architecture': 'Cross-Platform Native Desktop (C++ / React / Electron)',
-      'Sensor Protocols': 'Serial USB (RS-232/485), TCP/IP Socket, NMEA 0183',
-      'Scan Frequency': '20 kHz – 120 kHz Tunable Hydrophone Bandwidth',
-      'Supported OS': 'Windows 10/11 (x64), macOS 12+ (Apple Silicon/Intel), Linux Debian/Ubuntu',
-      'Memory Footprint': 'Minimal runtime overhead (< 180 MB RAM)'
+      'Sonar': 'Blue Robotics Ping360 (Ethernet)',
+      'Built with': 'Python, PySide6 (Qt 6), Blue Robotics brping library',
+      'Recording': 'CSV, one row per ping',
+      'Supported OS': 'Windows 10/11 (x64), macOS, Linux (Debian/Ubuntu)'
     },
     downloads: [
       { name: 'Windows Setup (.exe)', file: 'SonarViewer_Setup.exe', size: '47.6 MB', path: 'https://github.com/Jerfynn/NfyniQ/releases/download/v1.0.0/SonarViewer_Setup.exe' },
@@ -288,10 +287,10 @@ export const productsData = [
       { name: 'Linux Deb (.zip)', file: 'sonarviewer-linux-deb.zip', size: '76.2 MB', path: 'https://github.com/Jerfynn/NfyniQ/releases/download/v1.0.0/sonarviewer-linux-deb.zip' }
     ],
     releaseNotes: [
-      '360° hydro-acoustic polar swept PPI radar visualization',
-      'Dynamic receiver gain curve calibration and range scale adjustments (10m - 1000m)',
-      'High-throughput WebSocket ping telemetry streaming for AUV & ROV integration',
-      'Signed standalone installer builds for Windows, macOS, and Linux'
+      'Network discovery of Ping360 sonars and manual IP connection',
+      'Live polar sweep with range, gain, step angle, sector and palette controls',
+      'CSV recording with raw samples, and screenshots',
+      'Builds for Windows, macOS and Linux'
     ],
     dlTags: ['Windows', 'macOS', 'Linux'],
     docId: 'sonar-manual'
@@ -299,88 +298,84 @@ export const productsData = [
   {
     id: 'ai-embedded-studio',
     name: 'AI Embedded Studio',
-    tagline: 'Embedded Firmware & Edge AI Development IDE',
-    shortDesc: 'Complete development studio for training, compiling, and deploying neural network models and firmware directly to edge microcontrollers.',
-    keyCapability: 'Integrated code editor, hardware abstraction layers, and INT8 model quantization for MCU deployment.',
-    category: 'Embedded & Edge AI',
+    tagline: 'Lightweight Code Editor in the Style of VS Code',
+    shortDesc: 'A small desktop code editor with a file explorer, tabs, syntax highlighting, a built-in terminal and one-click run for Python, C and C++.',
+    keyCapability: 'Open a folder, edit files in tabs, and run Python or compile and run C/C++ from the editor.',
+    category: 'Developer Tools',
     version: 'v1.0.0',
-    badge: 'Standalone IDE',
+    badge: 'Early Preview',
     image: aiStudioMain,
     gallery: [aiStudioMain],
-    overview: 'AI Embedded Studio is a purpose-built integrated engineering environment designed to bridge high-level machine learning models with low-level embedded hardware. Featuring a dedicated code workspace, device tree explorer, and compiler integrations for ARM Cortex-M, STM32, ESP32, and custom MCU boards, it empowers engineers to quantize models, manage sensor libraries, and flash target boards seamlessly.',
+    overview: 'AI Embedded Studio is a lightweight code editor for Windows, laid out like VS Code: activity bar, file explorer, tabbed editor, output panel and terminal. It highlights Python, C, C++, Arduino (.ino), Java and JavaScript/TypeScript, suggests words as you type, and remembers your open files and layout. Press Run to run a Python file, or to compile and run a C or C++ file with gcc or g++. This is an early preview: the AI chat, serial monitor and board upload items in the menus are placeholders for later versions.',
     features: [
-      'Integrated C/C++/Arduino firmware editor with multi-file project workspace tree',
-      'Automatic hardware I2C/SPI peripheral scanners and sensor address discovery tools',
-      'Neural network quantization engine (FP32 to INT8/INT4) optimized for microcontrollers',
-      'Direct COM/Serial port flashing and real-time interactive terminal monitor',
-      'Embedded library manager for AUV thrusters, magnetic sensors, barometers, and relays',
-      'Custom hardware code generator producing zero-dependency C++ inference runtimes'
+      'File explorer with create, rename and delete, and tabbed editing',
+      'Syntax highlighting for Python, C, C++, Arduino, Java and JavaScript/TypeScript',
+      'Word completion as you type, and search',
+      'Run Python files; compile and run C and C++ with gcc or g++ (needs a compiler on PATH)',
+      'Built-in terminal and output panel',
+      'Light and dark themes; remembers open files, recent folders and panel sizes'
     ],
     applications: [
-      'Edge AI inferencing for smart sensors and anomaly detection',
-      'Firmware development for Autonomous Underwater Vehicles (AUVs) and robotic thrusters',
-      'Industrial IoT sensor nodes and predictive maintenance units',
-      'Embedded microcontroller prototyping on STM32, ESP32, Teensy, and Arduino'
+      'Quick edits and small scripts without a heavy IDE',
+      'Learning Python, C and C++'
     ],
     techSpecs: {
-      'Runtime Engine': 'Standalone Self-Contained Desktop Application (PyInstaller / Python / C++)',
-      'Supported Targets': 'ARM Cortex-M (M0/M3/M4/M7), ESP32, STM32 Series, Teensy, AVR',
-      'Communication': 'USB-UART / Serial COM at up to 921600 baud, SWD/JTAG',
-      'Model Formats': 'TFLite Micro, ONNX Runtime Edge, C Array Header Exporter',
-      'Supported OS': 'Windows 10/11 (x64 Standalone Executable)'
+      'Built with': 'Python and Tkinter',
+      'Run support': 'Python; C/C++ through gcc/g++ on PATH',
+      'Not yet available': 'AI chat, serial monitor, board upload',
+      'Supported OS': 'Windows 10/11 (x64), single .exe, no install'
     },
     downloads: [
       { name: 'Windows Standalone Executable (.exe)', file: 'AI_Embedded_Studio.exe', size: '10.1 MB', path: 'https://github.com/Jerfynn/NfyniQ/releases/download/v1.0.0/AI_Embedded_Studio.exe' }
     ],
     releaseNotes: [
-      'Integrated C/C++ MCU code workspace with multi-file project tree',
-      'Neural network quantization engine (FP32 to INT8/INT4) for microcontrollers',
-      'Automatic I2C/SPI peripheral sensor address discovery',
-      'Zero-dependency standalone Windows executable release'
+      'VS Code-style layout with explorer, tabs, output panel and terminal',
+      'Syntax highlighting and word completion',
+      'Run Python, and compile and run C/C++',
+      'Single portable .exe'
     ],
-    dlTags: ['Windows 10/11 x64', 'Portable .exe', 'No Install'],
+    dlTags: ['Windows 10/11 x64', 'Portable .exe', 'Early preview'],
     docId: 'ai-studio-intro'
   },
   {
     id: 'nfyndown',
     name: 'NfynDown',
-    tagline: 'High-Speed Parallel Media & Stream Downloader',
-    shortDesc: 'Premium parallel segmented downloader with multi-threaded chunk pipelines, cookie session bypass, and batch queue managers.',
-    keyCapability: 'Segmented multi-thread acceleration with automatic FFmpeg post-processing and cookie authentication.',
+    tagline: 'Video and Audio Downloader for Windows',
+    shortDesc: 'Paste a link, pick the quality, and save a video as MP4 or its audio as MP3. Handles single links, batches and trimmed clips.',
+    keyCapability: 'yt-dlp downloads with a simple interface: quality choice, MP3 audio, start and end times, batch queue and history.',
     category: 'Desktop Utility Software',
     version: 'v1.0.0',
-    badge: 'Hardware Accelerated',
+    badge: 'Utility',
     image: nfyndownMain,
     gallery: [nfyndownMain, nfyndownSettings, nfyndownSplash],
-    overview: 'NfynDown is a high-performance, multi-threaded download client crafted to handle large dataset transfers, media streams, and firmware bundles. Built with an intuitive dark aesthetic, it features single-link analyzers, batch job queues, dynamic theme switchers, browser cookie extraction for protected endpoints, and integrated FFmpeg transcoding pipelines.',
+    overview: 'NfynDown is a desktop downloader built on yt-dlp and FFmpeg. Paste a link from YouTube, Instagram, Facebook, TikTok or X, press Analyze to see the title, thumbnail, length and available qualities, then save it as an MP4 video or an MP3 audio file. You can download just part of a video by setting a start and end time, queue several links as a batch, and look back through your download history. For posts that need you to be signed in, it can use cookies from Chrome, Edge or Firefox, or a cookies.txt file you import. Download only content you have the right to save.',
     features: [
-      'High-throughput segmented multi-threaded download engine with auto-reconnect',
-      'Single link fast analysis alongside batch processing queue management',
-      'Cookie authentication scanner supporting Chrome, Edge, and Firefox browser sessions',
-      'Built-in FFmpeg core integration for automatic high-definition audio/video merging',
-      'Customizable theme engine (Violet Glow, Cyberpunk Orange, Emerald Neon, Deep Blue)',
-      'Detailed download history tracker with search and file path launcher'
+      'Analyze a link to see its title, thumbnail, length and available qualities',
+      'Save as MP4 video at the quality you pick, or as MP3 audio',
+      'Download part of a video with a start and end time',
+      'Batch queue for several links, and a searchable download history',
+      'Uses your browser’s cookies (Chrome, Edge, Firefox) or an imported cookies.txt for posts that need sign-in',
+      'Four colour themes; FFmpeg included or installed automatically'
     ],
     applications: [
-      'High-speed retrieval of large firmware images and remote dataset packages',
-      'Batch downloading of video, audio, and multimedia streams across platforms',
-      'Automated background media processing and format standardization',
-      'Low-bandwidth resilient downloading with aggressive chunk-level resume'
+      'Saving your own uploads or freely licensed videos for offline viewing',
+      'Keeping just the audio of a lecture or talk',
+      'Cutting a short clip from a longer video'
     ],
     techSpecs: {
-      'Transcoding Engine': 'FFmpeg Core with MP4/MKV/MP3/FLAC encoding pipelines',
-      'Network Protocols': 'HTTP/HTTPS, HLS (m3u8), DASH, WebSocket segments',
-      'Supported OS': 'Windows 10/11 (x64 Standalone Executable)',
-      'Installation': 'No dependencies needed — ready to run out of the box'
+      'Built with': 'Python, pywebview, yt-dlp',
+      'Formats': 'MP4 video, MP3 audio, images',
+      'Media engine': 'FFmpeg (bundled)',
+      'Supported OS': 'Windows 10/11 (x64), single .exe, no install'
     },
     downloads: [
       { name: 'Windows Standalone Executable (.exe)', file: 'NfynDown.exe', size: '54.2 MB', path: 'https://github.com/Jerfynn/NfyniQ/releases/download/v1.0.0/NfynDown.exe' }
     ],
     releaseNotes: [
-      'Multi-threaded async segmented chunk download engine',
-      'Automated FFmpeg high-definition audio and video muxing',
-      'Integrated browser session cookie decryption support (Chrome/Edge/Firefox)',
-      'Standalone portable Windows binary with zero external dependencies'
+      'Link analysis with quality choice',
+      'MP4 video and MP3 audio, with optional start and end times',
+      'Batch queue and download history',
+      'Browser cookies or imported cookies.txt for sign-in-only posts'
     ],
     dlTags: ['Windows 10/11 x64', 'Portable .exe', 'No Install'],
     docId: 'nfyndown-manual'
@@ -388,44 +383,43 @@ export const productsData = [
   {
     id: 'nfyniq-music',
     name: 'NfyniQ Music',
-    tagline: 'Futuristic Hi-Fi Audio Streaming & Player',
-    shortDesc: 'Desktop audio player featuring real-time synchronized karaoke lyrics, 10-band graphic equalizer, gapless crossfade, and offline playback.',
-    keyCapability: '10-band graphic EQ, seamless DJ crossfade, real-time tap-to-seek lyrics, and intelligent music recommendations.',
-    category: 'Audio & Media Streaming',
+    tagline: 'Music Player with Synced Lyrics and Playlists',
+    shortDesc: 'Search and play music, sing along with synced lyrics, build playlists, and save songs to play offline.',
+    keyCapability: 'Search and stream, line-by-line synced lyrics with tap-to-seek, playlists, offline downloads and a sleep timer.',
+    category: 'Audio & Media',
     version: 'v1.0.0',
-    badge: 'Desktop Audio Suite',
+    badge: 'Desktop Player',
     image: musicMain,
     gallery: [musicMain, musicSearch, musicSetup],
-    overview: 'NfyniQ Music (Youtify) is a modern desktop streaming application engineered with high-fidelity audio processing, personalized multilingual recommendations, and an ambient player interface. Featuring real-time synced lyrics that follow playback line-by-line, a 10-band hardware-calibrated equalizer, bass boost, gapless playback, and offline downloads, it delivers an uncompromising listening experience.',
+    overview: 'NfyniQ Music (Youtify) is a music player for Windows. Pick your languages when you first open it and the Home screen fills with artists and songs to match. Search for any song, play it, and open the lyrics view to follow along line by line; tap a line to jump to it. Like songs to collect them in Favorites, make your own playlists, and download tracks to play without an internet connection. When the queue runs out it adds similar songs, and a sleep timer stops playback when you want.',
     features: [
-      'Live synchronized karaoke lyrics with active line glow and tap-to-seek playback',
-      '10-Band Graphic Equalizer with 7 presets, rotary Bass Boost, and 3D Virtualizer',
-      'Audio Crossfade (1.0s to 12.0s duration) and bit-perfect Gapless Playback',
-      'Multilingual personalized discovery covering Tamil, English, Hindi, Korean, and more',
-      'Offline music downloading engine with dedicated local library playback',
-      'Full playlist management, automated Smart Queue recommendations, and sleep timer'
+      'Search with suggestions and recently played history',
+      'Synced lyrics (from LRCLIB) that follow the song; tap a line to jump to it',
+      'Favorites and your own playlists, with shuffle and repeat',
+      'Download tracks to play offline',
+      'Home screen tuned to the languages you choose (Tamil, English, Hindi, Telugu, Malayalam, Korean and more)',
+      'Up Next queue that keeps going with similar songs',
+      'Sleep timer and listening insights (top artists and songs)'
     ],
     applications: [
-      'High-fidelity personal and studio music playback on desktop systems',
-      'Karaoke performance and synchronized lyric sing-alongs with instant line seek',
-      'Custom acoustic equalization tailored to specific headphones and sound systems',
-      'Offline media playback without continuous internet connectivity'
+      'Everyday listening on a Windows PC',
+      'Singing along with synced lyrics',
+      'Keeping favourite songs for offline listening'
     ],
     techSpecs: {
-      'Frontend Framework': 'Flutter Desktop Windows Native Shell (High-DPI Render Engine)',
-      'Audio Core': 'LibMPV-2 Hardware Audio Pipeline with Sub-millisecond Seek Accuracy',
-      'Audio Processing': '10-Band Frequency Biquad Filters (31Hz – 16kHz), 3D Spatial Virtualizer',
-      'Supported OS': 'Windows 10/11 (x64 Installer Package with all DLLs bundled)',
-      'Package Format': 'Self-Extracting Inno Setup Installer'
+      'Built with': 'Flutter (Windows desktop), Riverpod',
+      'Playback': 'media_kit (libmpv)',
+      'Lyrics': 'LRCLIB',
+      'Supported OS': 'Windows 10/11 (x64)'
     },
     downloads: [
       { name: 'Windows Setup Installer (.exe)', file: 'NfyniQ_Music_Setup.exe', size: '34.6 MB', path: 'https://github.com/Jerfynn/NfyniQ/releases/download/v1.0.0/NfyniQ_Music_Setup.exe' }
     ],
     releaseNotes: [
-      'Line-by-line real-time synchronized lyrics with tap-to-seek',
-      '10-Band hardware-calibrated Graphic Equalizer with bass boost',
-      'Gapless playback and customizable crossfade transitions (1.0s - 12.0s)',
-      'Offline music caching and multilingual smart recommendations'
+      'Search, playback and an Up Next queue',
+      'Synced lyrics with tap-to-seek',
+      'Favorites, playlists and offline downloads',
+      'Sleep timer and listening insights'
     ],
     dlTags: ['Windows 10/11 x64', 'Installer'],
     docId: 'youtify-manual'

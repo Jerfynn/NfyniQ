@@ -257,7 +257,7 @@ export const Downloads = () => {
 // MODERN DOCUMENTATION PAGE (Supports multiple software products)
 export const Documentation = () => {
   const [search, setSearch] = useState('');
-  const [activeTopic, setActiveTopic] = useState('sonar-manual');
+  const [activeTopic, setActiveTopic] = useState('nfyniqcut-manual');
 
   useEffect(() => {
     const savedTopic = sessionStorage.getItem('active-doc-topic');
@@ -286,19 +286,13 @@ export const Documentation = () => {
     { id: 'smart-reminder-manual', label: 'Smart Reminder User Manual', category: 'Smart Reminder Assistant' },
 
     // Sonar Viewer / Ping Viewer
-    { id: 'sonar-manual', label: 'Ping Viewer User Manual', category: 'Sonar Viewer' },
-    { id: 'sonar-transducer', label: 'Transducer Calibration', category: 'Sonar Viewer' },
-    { id: 'sonar-api', label: 'Hydrophone Ping API', category: 'Sonar Viewer' },
-    { id: 'sonar-filters', label: 'Acoustic Filters CLI', category: 'Sonar Viewer' },
+    { id: 'sonar-manual', label: 'Sonar Viewer User Manual', category: 'Sonar Viewer' },
 
     // AI Embedded Studio
-    { id: 'ai-studio-intro', label: 'Studio Overview', category: 'AI Embedded Studio' },
-    { id: 'ai-studio-quant', label: 'Model Quantization', category: 'AI Embedded Studio' },
-    { id: 'ai-studio-deploy', label: 'Board Deployment', category: 'AI Embedded Studio' },
+    { id: 'ai-studio-intro', label: 'AI Embedded Studio Guide', category: 'AI Embedded Studio' },
 
     // NfynDown
     { id: 'nfyndown-manual', label: 'NfynDown User Manual', category: 'NfynDown' },
-    { id: 'nfyndown-pipeline', label: 'Parallel Pipelines', category: 'NfynDown' },
 
     // NfyniQ Music
     { id: 'youtify-manual', label: 'NfyniQ Music User Manual', category: 'NfyniQ Music' }
@@ -590,27 +584,23 @@ every 30 mins: eye break`}</pre>
       case 'sonar-manual':
         return (
           <>
-            <h3 className="doc-section-title">Ping Viewer Sonar Application — User Manual</h3>
-            <p>A modern desktop workstation built with <strong>Qt for Python (PySide6)</strong> and the <strong>Blue Robotics brping library</strong> designed for real-time acoustic visualization, transducer control, obstacle detection, and CSV data logging from scanning sonars (such as the Blue Robotics Ping360).</p>
+            <h3 className="doc-section-title">Sonar Viewer — User Manual</h3>
+            <p>Sonar Viewer is a desktop app for the <strong>Blue Robotics Ping360</strong> scanning sonar, built with Qt for Python (PySide6) and the Blue Robotics <code>brping</code> library. It shows the live polar sweep, finds obstacles and records scans to CSV.</p>
 
-            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>1. System Requirements & Launch</h4>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>1. Install</h4>
             <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
-              <li><strong>Operating System:</strong> Windows 10/11 (or Linux / macOS with Qt6 support)</li>
-              <li><strong>Python Runtime:</strong> Python 3.10 or higher (recommended: Python 3.13)</li>
-              <li><strong>Core Dependencies:</strong> <code>PySide6</code>, <code>brping</code></li>
+              <li><strong>Windows:</strong> run <code>SonarViewer_Setup.exe</code>. If SmartScreen appears, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+              <li><strong>macOS:</strong> unzip <code>sonarviewer-macos-app.zip</code> and open <code>SonarViewer.app</code>.</li>
+              <li><strong>Linux:</strong> unzip <code>sonarviewer-linux-deb.zip</code> and install the <code>.deb</code> with <code>sudo apt install ./sonarviewer-1.0.0_amd64.deb</code>.</li>
+              <li>Connect the Ping360 to the computer’s Ethernet port.</li>
             </ul>
-            <p><strong>Starting the Application:</strong></p>
-            <pre className="doc-code-block">
-              {`# Launch via terminal or PowerShell in PingViewer directory:
-$ python main.py`}
-            </pre>
 
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>2. Device Discovery & Connection</h4>
             <p>Upon launching, the <strong>Discovery Dashboard</strong> appears:</p>
             <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
               <li><strong>Discovered Devices:</strong> Devices discovered via UDP network broadcast appear as clickable cards. Click <strong>Connect</strong> on any card.</li>
               <li><strong>Manual IP Connection:</strong> Enter your Sonar's IP address (e.g. <code>169.254.106.152</code>) and UDP Port (default: <code>12345</code>), then click <strong>Connect Manually</strong>.</li>
-              <li><strong>Rescan:</strong> Click <strong>Refresh Scan</strong> to broadcast discovery packets across the local subnet.</li>
+              <li><strong>Rescan:</strong> Click <strong>Rescan Network</strong> to broadcast discovery packets across the local subnet.</li>
             </ol>
 
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>3. Radar Canvas & Viewport Navigation</h4>
@@ -656,10 +646,10 @@ $ python main.py`}
 
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>4. Sidebar Controls & Palettes</h4>
             <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
-              <li><strong>Receiver Gain (0% – 100%):</strong> Adjusts acoustic sensitivity. Use lower gain in confined water tanks; higher in open ocean.</li>
-              <li><strong>Scan Range (2.0m – 30.0m):</strong> Sets maximum listening radius. Shorter ranges allow faster sweeps because acoustic transit times decrease.</li>
+              <li><strong>Receiver Gain (0% – 100%):</strong> Adjusts sensitivity. Lower it in small tanks where echoes are strong.</li>
+              <li><strong>Scan Range (2 m – 30 m):</strong> Sets how far out the sonar listens. Shorter ranges sweep faster.</li>
               <li><strong>Color Palettes:</strong> 5 color LUTs: <em>Amber (Classic gold), Viridis (Scientific gradient), Copper (Warm bronze), Flame (Thermal contrast), Grayscale (Monochrome)</em>.</li>
-              <li><strong>Angular Resolution:</strong> Adjust step sizes: <code>0.9° (Fine/400 steps)</code>, <code>1.8° (Default/200 steps)</code>, <code>3.6° (Fast/100 steps)</code>, <code>7.2° (Max Speed/50 steps)</code>.</li>
+              <li><strong>Angular Resolution:</strong> Adjust step sizes: <code>0.9° (Fine/400 steps)</code>, <code>1.8° (Default/200 steps)</code>, <code>3.6° (Fast/100 steps)</code>, <code>5.4° (Very Fast)</code>, <code>7.2° (Max Speed/50 steps)</code>.</li>
             </ol>
 
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>5. Sector Sweep Configuration</h4>
@@ -682,62 +672,18 @@ $ python main.py`}
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>7. CSV Recording & Screenshots</h4>
             <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
               <li>Click <strong>🔴 Record Data</strong>. The app creates a timestamped file in <code>recordings/sonar_scan_YYYYMMDD_HHMMSS.csv</code> logging Timestamp, Heading Angle, Range, Gain, Target Distance, and 400 raw acoustic return samples.</li>
-              <li>Compatible directly with Pandas, NumPy, MATLAB, Excel, and R.</li>
-              <li>Click <strong>📷 Take Screenshot</strong> to export high-resolution PNG imagery of the active radar screen.</li>
+              <li>The CSV opens in Excel, or in Python with pandas, MATLAB and similar tools.</li>
+              <li>Click <strong>📸 Take Screenshot</strong> to save the sonar view as a PNG.</li>
             </ol>
 
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>8. Offline Simulator Mode</h4>
-            <p>Click <strong>Start Mock Sonar Simulator</strong> on the discovery screen to generate a virtual simulated sonar on <code>127.0.0.1:51244</code> for testing without physical underwater hardware.</p>
+            <p>Click <strong>Start Local Simulator</strong> on the discovery screen to run a simulated sonar on <code>127.0.0.1</code> and try the interface without hardware.</p>
 
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>9. Troubleshooting & FAQ</h4>
             <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
               <li><strong>Connection Timeout:</strong> Ensure your Ethernet adapter is set to DHCP or configured with a Link-Local IP (e.g. <code>169.254.106.100</code>, Subnet <code>255.255.0.0</code>).</li>
-              <li><strong>Slow Sweep Rate:</strong> Lower the scan range from 30m to 10m, or increase angular resolution to 3.6° or 7.2°.</li>
+              <li><strong>Slow sweep:</strong> lower the scan range (for example from 30 m to 10 m), or use a larger step angle such as 3.6° or 7.2°.</li>
             </ul>
-          </>
-        );
-
-      case 'sonar-transducer':
-        return (
-          <>
-            <h3 className="doc-section-title">Transducer Hardware & Frequency Setup</h3>
-            <p>Connect your sub-sea transducer arrays to the receiver node via serial USB or Ethernet interfaces.</p>
-            <pre className="doc-code-block">
-              {`$ agy-sonar --device /dev/ttyUSB0 --baud 115200 --frequency 33khz`}
-            </pre>
-            <p style={{ marginTop: '1rem' }}>Verify sensor streams using the verification ping command:</p>
-            <pre className="doc-code-block">
-              {`$ agy-sonar --ping-test`}
-            </pre>
-          </>
-        );
-
-      case 'sonar-api':
-        return (
-          <>
-            <h3 className="doc-section-title">Hydrophone WebSocket Ping API</h3>
-            <p>Sonar Viewer exposes a local WebSocket server streaming transducer echo pulses in real-time for external tracking software.</p>
-            <pre className="doc-code-block">
-              {`const socket = new WebSocket('ws://localhost:8080/sonar');
-socket.onmessage = (event) => {
-  const ping = JSON.parse(event.data);
-  console.log('Heading Angle: ', ping.angle);
-  console.log('Target Distance (m): ', ping.distance);
-  console.log('Echo Intensity: ', ping.intensity);
-};`}
-            </pre>
-          </>
-        );
-
-      case 'sonar-filters':
-        return (
-          <>
-            <h3 className="doc-section-title">Acoustic Filters CLI</h3>
-            <p>Apply noise filters to cancel out surface waves, marine thermoclines, and biological echoes.</p>
-            <pre className="doc-code-block">
-              {`$ agy-sonar --filter thermocline --gain 70
-$ agy-sonar --clear-clutter --smooth 3`}
-            </pre>
           </>
         );
 
@@ -747,34 +693,29 @@ $ agy-sonar --clear-clutter --smooth 3`}
       case 'ai-studio-intro':
         return (
           <>
-            <h3 className="doc-section-title">AI Embedded Studio Overview</h3>
-            <p>AI Embedded Studio is a professional IDE designed to train, compile, and optimize deep neural network models (TFLite, ONNX) for deployment directly onto resource-constrained edge microcontrollers (Cortex-M, ESP32, STM32) and custom hardware accelerators.</p>
-            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>Compile Model for Embedded Targets</h4>
-            <pre className="doc-code-block">
-              {`$ ai-studio compile --model model.tflite --target stm32f4 --optimize speed`}
-            </pre>
-          </>
-        );
+            <h3 className="doc-section-title">AI Embedded Studio — Guide</h3>
+            <p>AI Embedded Studio is a lightweight code editor laid out like VS Code. This version is an early preview: you can edit and run code, while the <strong>AI</strong> and <strong>Embedded</strong> menus (AI chat, serial monitor, board upload) are placeholders for later versions.</p>
 
-      case 'ai-studio-quant':
-        return (
-          <>
-            <h3 className="doc-section-title">Model Quantization</h3>
-            <p>Shrink your model footprint and improve inference speed on edge microcontrollers by quantizing weights from floating-point FP32 down to INT8 precision.</p>
-            <pre className="doc-code-block">
-              {`$ ai-studio quantize --input model.tflite --precision int8 --output model_quant.tflite`}
-            </pre>
-          </>
-        );
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>1. Start</h4>
+            <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>Download <code>AI_Embedded_Studio.exe</code> and run it. There is nothing to install.</li>
+              <li>Open a folder from the File menu. It appears in the explorer on the left; click a file to open it in a tab.</li>
+            </ol>
 
-      case 'ai-studio-deploy':
-        return (
-          <>
-            <h3 className="doc-section-title">Microcontroller Deployment</h3>
-            <p>Flash the optimized, compiled binary directly onto your connected edge board over COM/serial interface.</p>
-            <pre className="doc-code-block">
-              {`$ ai-studio deploy --binary build/model.bin --port COM3 --flash`}
-            </pre>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>2. Edit</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>Syntax highlighting for Python, C, C++, Arduino (<code>.ino</code>), Java and JavaScript/TypeScript.</li>
+              <li>Word suggestions appear as you type.</li>
+              <li>Create, rename and delete files and folders from the explorer.</li>
+              <li>Switch between light and dark themes. Open files, recent folders and panel sizes are remembered.</li>
+            </ul>
+
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>3. Run</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li><strong>Python:</strong> runs the open file with Python.</li>
+              <li><strong>C / C++:</strong> compiles with <code>gcc</code> or <code>g++</code> and runs the result. Install a compiler (for example MinGW-w64) and add it to PATH first.</li>
+              <li>Choose where output goes with the run profile: the output panel, the terminal, or in the background.</li>
+            </ul>
           </>
         );
 
@@ -789,9 +730,9 @@ $ agy-sonar --clear-clutter --smooth 3`}
 
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>Installation & First Launch</h4>
             <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
-              <li>Download the installer (or standalone executable) from the Downloads page.</li>
+              <li>Download <code>NfynDown.exe</code> from the Downloads page and run it. There is nothing to install.</li>
               <li>Run the application — it will automatically detect and configure bundled FFmpeg/FFprobe binaries.</li>
-              <li>The first launch takes a few seconds while verifying dependencies and local configurations.</li>
+              <li>If FFmpeg is missing, use <strong>Install FFmpeg Automatically</strong> in Settings.</li>
             </ol>
 
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>Main Interface Elements</h4>
@@ -831,63 +772,26 @@ $ agy-sonar --clear-clutter --smooth 3`}
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>Step-by-Step Workflows</h4>
             <h5 style={{ fontWeight: '600', marginBottom: '0.25rem' }}>1. Download a YouTube Video</h5>
             <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
-              <li>Copy the YouTube video or playlist URL.</li>
+              <li>Copy the YouTube video URL.</li>
               <li>Paste into URL field and click <strong>Analyze Link</strong>.</li>
-              <li>Choose <strong>Video (MP4)</strong> and desired resolution, then click <strong>Download</strong>.</li>
+              <li>Choose <strong>Video (MP4)</strong> and the quality, then click <strong>Start Download</strong>.</li>
               <li>Files save automatically to <code>%USERPROFILE%\Downloads\NfynDown</code>.</li>
             </ol>
 
             <h5 style={{ fontWeight: '600', marginBottom: '0.25rem' }}>2. Download an Instagram Reel / Post</h5>
             <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
               <li>Copy the Instagram Reel or Post link.</li>
-              <li>If authentication fails, export your cookies using a browser extension (like <em>Get cookies.txt LOCALLY</em>) to <code>%LOCALAPPDATA%\NfynDown\cookies.txt</code>.</li>
+              <li>If the post needs you to be signed in, NfynDown tries your browser’s cookies. If that fails, import a <code>cookies.txt</code> file in Settings (it is stored in <code>%LOCALAPPDATA%\NfynDown</code>).</li>
               <li>Click <strong>Analyze</strong> and download.</li>
             </ol>
 
-            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>Keyboard Shortcut Cheat-Sheet</h4>
-            <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
-                <thead>
-                  <tr style={{ background: 'var(--surface-2)', textAlign: 'left' }}>
-                    <th style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Action</th>
-                    <th style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Keyboard Shortcut</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Focus URL Box</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}><code>Ctrl + L</code></td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Analyze URL</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}><code>Enter</code> (in URL box)</td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Start Download</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}><code>Ctrl + D</code></td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Open Settings</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}><code>Ctrl + S</code></td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}>Cancel Download</td>
-                    <td style={{ padding: '8px 12px', border: '1px solid var(--border)' }}><code>Esc</code></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </>
-        );
-
-      case 'nfyndown-pipeline':
-        return (
-          <>
-            <h3 className="doc-section-title">Parallel Pipelines & Chunk Tuning</h3>
-            <p>Fine-tune download pipelines by tweaking thread count, chunk segment sizes, and retry limits for low-bandwidth environments.</p>
-            <pre className="doc-code-block">
-              {`$ nfyndown --url https://data.niot.res.in/bathymetry.db --threads 16 --chunk-size 4M --retries 5`}
-            </pre>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>More</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li><strong>Part of a video:</strong> set a <strong>Start Time</strong> and <strong>End Time</strong> before downloading.</li>
+              <li><strong>Several links:</strong> add them to the queue and press <strong>Start Batch Download</strong>.</li>
+              <li><strong>History:</strong> the History tab lists past downloads; <strong>Clear History</strong> empties it.</li>
+              <li>Download only content you have the right to save.</li>
+            </ul>
           </>
         );
 
@@ -897,8 +801,8 @@ $ agy-sonar --clear-clutter --smooth 3`}
       case 'youtify-manual':
         return (
           <>
-            <h3 className="doc-section-title">NfyniQ Music Streaming Software — User Manual</h3>
-            <p>Welcome to <strong>NfyniQ</strong>, your high-performance, futuristic music streaming application designed for rich sound quality, real-time synchronized lyrics, smart recommendations, and full audio customization.</p>
+            <h3 className="doc-section-title">NfyniQ Music — User Manual</h3>
+            <p>NfyniQ Music is a music player for Windows with synced lyrics, playlists and offline downloads.</p>
             
             <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>1. Getting Started & First-Time Setup</h4>
             <p>When you open <strong>NfyniQ</strong> for the first time, you will be guided through a quick 2-step setup:</p>
@@ -932,8 +836,7 @@ $ agy-sonar --clear-clutter --smooth 3`}
               <li><strong>Previous / Next:</strong> Tap <strong>⏮</strong> to restart or go to the previous song; tap <strong>⏭</strong> to skip to the next track.</li>
               <li><strong>🔀 Shuffle Queue (Top-Left Button):</strong> Randomizes the order of songs in your current queue.</li>
               <li><strong>🔁 Repeat Track (Top-Right Button):</strong> Continuously repeats the current song.</li>
-              <li><strong>🎚️ Equalizer & FX (Bottom-Left Button):</strong> Opens the 10-band Equalizer and Bass Boost panel.</li>
-              <li><strong>≡ Up Next Queue (Bottom-Right Button):</strong> Opens a sheet showing upcoming queued songs. Tap any song to jump straight to it.</li>
+                            <li><strong>≡ Up Next Queue (Bottom-Right Button):</strong> Opens a sheet showing upcoming queued songs. Tap any song to jump straight to it.</li>
               <li><strong>⋮ More Options:</strong> Opens the song options menu (Add to Playlist, Download, View Artist, etc.).</li>
             </ul>
 
@@ -948,30 +851,11 @@ $ agy-sonar --clear-clutter --smooth 3`}
                   <li>The lyrics view auto-scrolls to keep the singing line centered.</li>
                 </ul>
               </li>
-              <li><strong>Tap-to-Seek:</strong> Tap <em>any</em> lyric line in the list to jump playback directly to that exact second of the song!</li>
+              <li><strong>Tap to seek:</strong> tap any lyric line to jump to that point in the song. Lyrics come from LRCLIB, so some songs have none.</li>
               <li>Tap the <strong>🎤</strong> icon again to switch back to the Album Cover view.</li>
             </ol>
 
-            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>5. 🎚️ 10-Band Graphic Equalizer & Bass Boost</h4>
-            <p>Customize your sound profile to match your headphones or speakers:</p>
-            <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
-              <li>Open <strong>Equalizer</strong> via the <strong>(⚙️) Settings</strong> menu on Home or the <strong>(🎚️)</strong> icon on the Fullscreen Player.</li>
-              <li><strong>Master Switch:</strong> Toggle the Equalizer ON or OFF in the top right.</li>
-              <li><strong>Sound Presets:</strong> Choose from 7 built-in presets: <em>Flat, Bass Booster, Vocal Boost, Rock, Pop, Jazz, Electronic</em>.</li>
-              <li><strong>Bass Boost & 3D Virtualizer:</strong> Adjust the rotary sliders to add deep punchy bass and spatial 3D surround sound.</li>
-              <li><strong>10-Band Sliders:</strong> Scroll horizontally across the 10 frequency bands (<em>31Hz, 62Hz, 125Hz, 250Hz, 500Hz, 1kHz, 2kHz, 4kHz, 8kHz, 16kHz</em>) to fine-tune each frequency level from <strong>-10 dB to +10 dB</strong>.</li>
-            </ol>
-
-            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>6. 🎛️ Audio Crossfade & Gapless Playback</h4>
-            <p>Enjoy DJ-style smooth transitions between tracks:</p>
-            <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
-              <li>Open <strong>(⚙️) Settings</strong> on the Home screen.</li>
-              <li>Tap <strong>"Audio Crossfade"</strong>.</li>
-              <li><strong>Crossfade Duration:</strong> Drag the slider from <strong>1.0s to 12.0s</strong> (default is 4.0s). The ending track will smoothly fade out while the next track blends in!</li>
-              <li><strong>Gapless Playback:</strong> Toggle Gapless Playback ON to eliminate pauses between continuous live concert or concept album tracks.</li>
-            </ol>
-
-            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>7. 📁 Playlist Management System</h4>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>5. 📁 Playlist Management System</h4>
             <h5 style={{ fontWeight: '600', marginBottom: '0.25rem' }}>7.1 ❤️ Favorites Playlist</h5>
             <p>Built-in permanent playlist that automatically collects every song you tap <strong>Like (♥)</strong> on. It cannot be accidentally deleted.</p>
             
@@ -995,22 +879,22 @@ $ agy-sonar --clear-clutter --smooth 3`}
               <li>Custom playlists can be renamed or deleted via the top-right menu.</li>
             </ul>
 
-            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>8. 📥 Offline Music Downloads</h4>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>6. 📥 Offline Music Downloads</h4>
             <p>Listen to your favorite songs without an internet connection:</p>
             <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
               <li>Tap the <strong>⋮ (Three Dots)</strong> menu on any song.</li>
               <li>Tap <strong>"Download Track"</strong>.</li>
               <li>The track will be downloaded directly to your device storage.</li>
-              <li>Go to <strong>📚 Library</strong> and tap <strong>"Downloaded Tracks"</strong> to view and play all your offline music!</li>
+              <li>Go to <strong>📚 Library</strong> and tap <strong>"Downloaded Tracks"</strong> to play them offline.</li>
             </ol>
 
-            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>9. 😴 Sleep Timer & Listening Insights</h4>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>7. 😴 Sleep Timer & Listening Insights</h4>
             <h5 style={{ fontWeight: '600', marginBottom: '0.25rem' }}>9.1 Sleep Timer</h5>
             <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
               <li>Open <strong>(⚙️) Settings</strong> on the Home screen.</li>
               <li>Tap <strong>"Sleep Timer"</strong>.</li>
               <li>Select your desired duration: <em>15 Minutes, 30 Minutes, 45 Minutes, 60 Minutes, or End of Track</em>.</li>
-              <li>Music will smoothly stop when the timer finishes!</li>
+              <li>Playback stops when the timer runs out.</li>
             </ol>
 
             <h5 style={{ fontWeight: '600', marginBottom: '0.25rem' }}>9.2 Listening Insights (NfyniQ Wrapped)</h5>
@@ -1020,19 +904,19 @@ $ agy-sonar --clear-clutter --smooth 3`}
               <li>View your personalized music dashboard: Total Minutes Listened, Top 5 Most Played Artists, and Top 5 Most Played Songs.</li>
             </ol>
 
-            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>10. 👤 Artist Profile Pages</h4>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>8. 👤 Artist Profile Pages</h4>
             <p>Explore all popular hits from your favorite composers and singers:</p>
             <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
               <li>On the <strong>Home screen</strong>, scroll horizontally through the <strong>"Top Artists & Composers"</strong> cards (customized to your languages like <em>Anirudh, A. R. Rahman, Taylor Swift, Arijit Singh</em>, etc.).</li>
               <li>Tap any artist card to open their <strong>Artist Profile Page</strong>.</li>
-              <li>View verified artist badge, tap <strong>Follow</strong>, and stream their top hit songs!</li>
+              <li>Tap <strong>Follow</strong> and play their popular songs.</li>
             </ul>
 
-            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>11. 💡 Pro Tips & Shortcuts</h4>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--teal)', fontWeight: '700' }}>9. 💡 Pro Tips & Shortcuts</h4>
             <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
-              <li><strong>Background Audio:</strong> NfyniQ continues streaming music when minimized or when working in other desktop applications.</li>
-              <li><strong>Adaptive Ambient Glow:</strong> The player screen background and mini-player progress bar automatically change colors to match the mood and cover art of the current song!</li>
-              <li><strong>Auto Recommendations:</strong> When your current queue finishes, NfyniQ automatically recommends and queues similar tracks based on artist, language, and genre so the music never stops.</li>
+              <li><strong>Background audio:</strong> music keeps playing when the window is minimized.</li>
+              <li><strong>Colours:</strong> the player background follows the colours of the current cover art.</li>
+              <li><strong>Keeps playing:</strong> when the queue finishes, similar songs are added automatically.</li>
             </ul>
           </>
         );
@@ -1040,7 +924,7 @@ $ agy-sonar --clear-clutter --smooth 3`}
       default:
         return (
           <>
-            <h3 className="doc-section-title">Ping Viewer Sonar Application — User Manual</h3>
+            <h3 className="doc-section-title">Documentation</h3>
             <p>Select a topic from the sidebar to inspect user manuals, setup guides, and technical references for NfyniQ products.</p>
           </>
         );

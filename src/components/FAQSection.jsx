@@ -20,7 +20,7 @@ const FAQSection = () => {
     },
     {
       question: 'Can NfyniQ engineer custom hardware drivers, sensor pipelines, or telemetry software for our project?',
-      answer: 'Absolutely. We specialize in bespoke engineering across hydro-acoustic transducers, RS-232/485 serial communication, TCP/IP telemetry streams, USB HID, and embedded microcontroller buses (I2C/SPI/CAN). We can build dedicated desktop control stations or mobile companion apps tailored to your proprietary hardware.',
+      answer: 'Absolutely. We work with sonar and other marine sensors, RS-232/485 serial communication, TCP/IP telemetry streams, USB HID, and embedded microcontroller buses (I2C/SPI/CAN). We can build dedicated desktop control stations or mobile companion apps tailored to your proprietary hardware.',
       category: 'Custom Engineering'
     },
     {

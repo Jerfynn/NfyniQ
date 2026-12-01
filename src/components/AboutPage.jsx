@@ -52,7 +52,7 @@ const AboutPage = ({ onNavigateTab }) => {
               NfyniQ was established with a singular focus: to engineer reliable, high-performance technology products and custom software solutions designed for demanding, real-world environments.
             </p>
             <p className="about-para">
-              We reject bloated, one-size-fits-all templates. Whether developing a 360° hydro-acoustic scanning workstation, an edge AI quantization studio for microcontrollers, a high-throughput parallel downloader, or an ultra-low-latency desktop audio player, our focus remains on raw execution speed, native system integration, and intuitive user ergonomics.
+              Our products range from a robot simulator and a video editor to a Ping360 sonar viewer, an offline office messenger, a media downloader and a music player. Each one is built to do its job well, run fast on an ordinary PC, and be easy to pick up.
             </p>
             <p className="about-para">
               Beyond our proprietary product line, we provide full-lifecycle engineering services—partnering with teams to build custom web applications, native Android/iOS mobile apps, Qt/C++ desktop software, and embedded device firmware.
@@ -117,7 +117,7 @@ const AboutPage = ({ onNavigateTab }) => {
           <div className="spectrum-item">
             <Cpu size={24} className="spectrum-icon" />
             <h4>Embedded & IoT</h4>
-            <p>ARM Cortex-M, STM32, ESP32, sensor telemetry, edge AI INT8 quantization, and hardware bus links.</p>
+            <p>ESP32, STM32 and Arduino firmware, sensor integration over I2C, SPI and UART, and telemetry links.</p>
           </div>
         </div>
       </div>

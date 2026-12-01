@@ -6,45 +6,45 @@ const SolutionsPage = ({ onNavigateTab, onSelectProductById }) => {
   const solutionsList = [
     {
       id: 'marine-acoustics',
-      title: 'Marine Technology & Hydro-Acoustic Systems',
+      title: 'Marine Robotics & Sonar',
       icon: <Waves size={26} className="solution-head-icon" />,
-      desc: 'Sub-sea pipeline inspections, bathymetric seabed mapping, hydrophone array sensor calibrations, and autonomous underwater vehicle (AUV) telemetry tracking.',
+      desc: 'Software for underwater and surface vehicles: sonar viewers, ground stations, telemetry and simulation.',
       features: [
-        '360° Real-time hydro-acoustic polar sweep algorithms',
-        'Thermocline layer & surface wave noise cancellation',
-        'Direct serial/TCP NMEA transducer communications',
-        'Bathymetry survey logging & raw echo playback'
+        'Live polar sweep for the Ping360 scanning sonar',
+        'Obstacle detection from raw sonar returns',
+        'Network discovery and control of sonar devices',
+        'Raw scan logging to CSV for later analysis'
       ],
       associatedProduct: 'Sonar Viewer',
       productId: 'sonar-viewer'
     },
     {
       id: 'embedded-ai',
-      title: 'Embedded Systems & Microcontroller Edge AI',
+      title: 'Embedded Systems & Firmware',
       icon: <Cpu size={26} className="solution-head-icon" />,
-      desc: 'Bridging high-level neural networks to low-power edge microcontrollers (ARM Cortex-M, ESP32, STM32) with automatic quantization and peripheral firmware libraries.',
+      desc: 'Firmware and tools for microcontrollers such as the ESP32, STM32 and Arduino, and the sensors and actuators around them.',
       features: [
-        'FP32 to INT8/INT4 weight quantization pipelines',
-        'Hardware I2C/SPI sensor discovery & bus scanning',
-        'AUV thruster, barometer & magnetic sensor library management',
-        'Direct COM/Serial port flashing with zero external dependencies'
+        'Sensor integration over I2C, SPI and UART',
+        'Thruster, ESC and servo control',
+        'FreeRTOS tasks on the ESP32',
+        'Simulating firmware before it meets hardware (RoboSim Studio)'
       ],
-      associatedProduct: 'AI Embedded Studio',
-      productId: 'ai-embedded-studio'
+      associatedProduct: 'RoboSim Studio',
+      productId: 'robosim-studio'
     },
     {
       id: 'media-streaming',
-      title: 'High-Throughput Media, Audio & Data Pipelines',
+      title: 'Media & Audio Apps',
       icon: <Zap size={26} className="solution-head-icon" />,
-      desc: 'High-speed multi-threaded segmented network download engines, low-latency audio DSP pipelines, bit-perfect gapless crossfades, and real-time synchronized karaoke lyrics.',
+      desc: 'Desktop apps for editing video, downloading media and playing music.',
       features: [
-        'Segmented multi-thread chunk download pipelines',
-        'Built-in FFmpeg transcoding & audio/video muxing',
-        '10-Band Graphic Equalizer with 32-bit floating DSP',
-        'Sub-second real-time timed karaoke lyrics synchronization'
+        'Multi-track video editing with a GPU preview',
+        'FFmpeg-based export and conversion',
+        'Media downloads with quality choice and trimming',
+        'Synced lyrics, playlists and offline listening'
       ],
-      associatedProduct: 'NfynDown & NfyniQ Music',
-      productId: 'nfyndown'
+      associatedProduct: 'NfyniQCUT',
+      productId: 'nfyniq-cut'
     },
     {
       id: 'custom-dev',
@@ -83,7 +83,7 @@ const SolutionsPage = ({ onNavigateTab, onSelectProductById }) => {
         <div className="section-badge">Domain Applications</div>
         <h1 className="page-title">Specialized Engineering Solutions</h1>
         <p className="page-subtitle">
-          Proven domain architectures tailored for hydro-acoustic oceanography, edge AI inferencing, media streaming, and bespoke telemetry systems.
+          Software for marine robotics, embedded systems, media apps and custom telemetry.
         </p>
       </div>
 

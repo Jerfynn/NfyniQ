@@ -9,15 +9,15 @@ const ScopeEstimator = ({ onApplyEstimate, onNavigateTab }) => {
   const platforms = [
     { id: 'desktop', name: 'Desktop Software', sub: 'Qt / C++ / Python / Standalone', icon: <Monitor size={18} /> },
     { id: 'mobile', name: 'Mobile App', sub: 'iOS & Android Native', icon: <Smartphone size={18} /> },
-    { id: 'embedded', name: 'Embedded & Edge AI', sub: 'STM32 / ESP32 / ARM MCU', icon: <Cpu size={18} /> },
+    { id: 'embedded', name: 'Embedded & Firmware', sub: 'ESP32 / STM32 / Arduino', icon: <Cpu size={18} /> },
     { id: 'web', name: 'Web Platform & Cloud', sub: 'React / FastAPI / WebSocket', icon: <Globe size={18} /> }
   ];
 
   const capabilities = [
     { name: 'Real-Time Telemetry & Hardware Visualizer', desc: 'High-speed swept sensor rendering, RS-232/TCP parsers, and live charts.' },
-    { name: 'Neural Model Quantization & Edge Inferencing', desc: 'FP32 to INT8 model optimization for low-power microcontroller deployment.' },
-    { name: 'Custom Hardware Driver & Bus Pipeline', desc: 'Zero-latency I2C/SPI/CAN bus protocol handlers and USB-UART interfaces.' },
-    { name: 'High-Throughput Media & Stream Processing', desc: 'Parallel segmented chunk downloads, transcoding, and synced LRC lyrics.' },
+    { name: 'Robot & Vehicle Simulation', desc: 'Testing control code and firmware in simulation before field trials.' },
+    { name: 'Sensor & Bus Integration', desc: 'I2C, SPI, UART and CAN sensor drivers and USB-serial links.' },
+    { name: 'Media Apps', desc: 'Video editing, FFmpeg processing, downloads and audio playback.' },
     { name: 'Full-Lifecycle Turnkey Product Solution', desc: 'End-to-end hardware casing, firmware development, companion UI, and docs.' }
   ];
 

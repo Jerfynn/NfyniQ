@@ -30,10 +30,10 @@ const CommandPalette = ({ isOpen, onClose, onNavigateTab, onSelectProduct }) => 
     })),
 
     // Documentation Manuals
-    { id: 'doc-sonar', title: 'Sonar Viewer / Ping Viewer User Manual', category: 'Documentation', type: 'doc', docId: 'sonar-manual', icon: <BookOpen size={16} /> },
-    { id: 'doc-ai', title: 'AI Embedded Studio — Quantization & Flashing', category: 'Documentation', type: 'doc', docId: 'ai-studio-intro', icon: <BookOpen size={16} /> },
-    { id: 'doc-nfyndown', title: 'NfynDown — Fast Multi-Threaded Client Manual', category: 'Documentation', type: 'doc', docId: 'nfyndown-manual', icon: <BookOpen size={16} /> },
-    { id: 'doc-music', title: 'NfyniQ Music — DSP EQ, Lyrics & DJ Crossfade', category: 'Documentation', type: 'doc', docId: 'youtify-manual', icon: <BookOpen size={16} /> },
+    { id: 'doc-sonar', title: 'Sonar Viewer User Manual', category: 'Documentation', type: 'doc', docId: 'sonar-manual', icon: <BookOpen size={16} /> },
+    { id: 'doc-ai', title: 'AI Embedded Studio Guide', category: 'Documentation', type: 'doc', docId: 'ai-studio-intro', icon: <BookOpen size={16} /> },
+    { id: 'doc-nfyndown', title: 'NfynDown User Manual', category: 'Documentation', type: 'doc', docId: 'nfyndown-manual', icon: <BookOpen size={16} /> },
+    { id: 'doc-music', title: 'NfyniQ Music — Lyrics, Playlists & Downloads', category: 'Documentation', type: 'doc', docId: 'youtify-manual', icon: <BookOpen size={16} /> },
 
     // Direct Downloads
     ...productsData.flatMap(p => p.downloads.map((d, idx) => ({

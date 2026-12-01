@@ -177,7 +177,7 @@ const Contact = () => {
                 <li><CheckCircle size={14} className="cap-check" /> Standalone Product Licensing & Deployments</li>
                 <li><CheckCircle size={14} className="cap-check" /> Custom Desktop & Mobile App Engineering</li>
                 <li><CheckCircle size={14} className="cap-check" /> Embedded Firmware & Sensor Integration</li>
-                <li><CheckCircle size={14} className="cap-check" /> Hydro-Acoustic & Telemetry Consulting</li>
+                <li><CheckCircle size={14} className="cap-check" /> Marine Robotics & Telemetry Software</li>
               </ul>
             </div>
           </div>
@@ -348,12 +348,14 @@ const Contact = () => {
                       value={formData.productOrService}
                       onChange={handleChange}
                     >
+                      <option value="NfyniQCUT (Video Editor)">NfyniQCUT (Video Editor)</option>
+                      <option value="RoboSim Studio (Robot Simulator)">RoboSim Studio (Robot Simulator)</option>
                       <option value="NfyniQ Chat (Offline Office Messenger)">NfyniQ Chat (Office Messenger)</option>
                       <option value="Smart Reminder Assistant">Smart Reminder Assistant</option>
-                      <option value="Sonar Viewer (Marine Software)">Sonar Viewer (Hydro-Acoustic)</option>
-                      <option value="AI Embedded Studio (MCU/Edge AI)">AI Embedded Studio (Edge IDE)</option>
+                      <option value="Sonar Viewer (Marine Software)">Sonar Viewer (Ping360 Sonar)</option>
+                      <option value="AI Embedded Studio (Code Editor)">AI Embedded Studio (Code Editor)</option>
                       <option value="NfynDown (Media Downloader)">NfynDown (Media Downloader)</option>
-                      <option value="NfyniQ Music (Audio Suite)">NfyniQ Music (Desktop Player)</option>
+                      <option value="NfyniQ Music (Music Player)">NfyniQ Music (Music Player)</option>
                       <option value="Full-Lifecycle Engineering Services">Full Engineering Services</option>
                       <option value="Other Bespoke Solution">Other Bespoke Solution</option>
                     </select>
