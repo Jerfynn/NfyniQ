@@ -34,6 +34,13 @@ import cutEditor from '../assets/products/nfyniqcut_editor.webp';
 import cutEffects from '../assets/products/nfyniqcut_effects.webp';
 import cutMixer from '../assets/products/nfyniqcut_mixer.webp';
 
+import smartbmsStatus from '../assets/products/smartbms_status.webp';
+import smartbmsSettings from '../assets/products/smartbms_settings.webp';
+import camStart from '../assets/products/nfyniqcam_start.webp';
+import camSettings from '../assets/products/nfyniqcam_settings.webp';
+import gliderDemo from '../assets/products/gliderview_demo.webp';
+import sshLogin from '../assets/products/sshstudio_login.webp';
+
 const RELEASES = 'https://github.com/Jerfynn/NfyniQ/releases/download';
 const BASE = import.meta.env.BASE_URL;
 
@@ -150,6 +157,100 @@ export const productsData = [
     docId: 'robosim-manual'
   },
   {
+    id: 'nfyniq-smartbms',
+    name: 'NfyniQ SmartBMS',
+    isNew: true,
+    accent: '#45D6CB',
+    tagline: 'Bluetooth App for Lithium Battery BMS Boards',
+    shortDesc: 'Monitor and configure lithium battery BMS boards over Bluetooth: live pack and cell data, charts, switches, protection limits and CSV logs.',
+    keyCapability: 'Auto-detects JBD, Daly, JK and Webber BMS boards over Bluetooth LE and shows live pack, cell and temperature data.',
+    category: 'Battery & Energy',
+    version: 'v1.0.0',
+    badge: 'Android',
+    image: smartbmsStatus,
+    gallery: [smartbmsStatus, smartbmsSettings],
+    overview: 'NfyniQ SmartBMS is an Android app for lithium battery packs with a Bluetooth BMS. It finds the battery, tries each supported protocol and keeps the one that answers, then shows state of charge, voltage, current, power, remaining capacity and every cell voltage, with balancing and temperature readings. Charts track the pack over time, switches turn charging, discharging and balancing on or off, and the protection limits can be read and changed behind a PIN. A demo battery lets you try the app without hardware.',
+    features: [
+      'Supports JBD / Xiaoxiang, Daly, JK (Jikong) and Webber BMS boards, detected automatically',
+      'Dashboard with SOC gauge, voltage, current, power, remaining capacity and time to full or empty',
+      'Cell grid with highest, lowest and balancing cells, cell spread and temperatures',
+      'Charts for voltage, current, SOC, cell spread and temperature',
+      'Charge, discharge and balancer switches with confirmation',
+      'Protection limits behind a PIN, with range checks before writing',
+      'Alarm history, CSV logging, background monitoring with alarm alerts',
+      'Raw data console for bringing up an unsupported BMS; demo battery for trying the app'
+    ],
+    applications: [
+      'Checking home-built and off-the-shelf LiFePO4 and Li-ion packs',
+      'Battery monitoring on robots, boats, e-bikes and solar storage',
+      'Setting protection limits and testing a BMS before installation'
+    ],
+    techSpecs: {
+      'Built with': 'Kotlin, Jetpack Compose',
+      'Connection': 'Bluetooth Low Energy',
+      'BMS protocols': 'JBD, Daly, JK02, Webber',
+      'Supported OS': 'Android 8.0 or newer'
+    },
+    downloads: [
+      { name: 'Android App (.apk)', file: 'NfyniQ-SmartBMS-1.0.0.apk', size: '1.4 MB', path: `${RELEASES}/smartbms-v1.0.0/NfyniQ-SmartBMS-1.0.0.apk` }
+    ],
+    dlTags: ['Android 8.0+', 'Bluetooth LE', 'Demo mode'],
+    releaseNotes: [
+      'First release as NfyniQ SmartBMS',
+      'JBD, Daly, JK and Webber protocols with auto-detection',
+      'Charts, switches, protection limits and CSV logging',
+      'Demo battery and raw data console'
+    ],
+    docId: 'smartbms-manual'
+  },
+  {
+    id: 'nfyniq-cam',
+    name: 'NfyniQ Cam',
+    isNew: true,
+    accent: '#3BA4F0',
+    tagline: 'PTZ Camera Control for the Skydroid G20',
+    shortDesc: 'Live RTSP video, pan-tilt-zoom control, patrol, target tracking and recording for PTZ cameras on the Skydroid G20 ground controller.',
+    keyCapability: 'Low-latency RTSP video with on-screen, stick or gamepad PTZ control, presets, patrol and visual target tracking.',
+    category: 'Cameras & Drones',
+    version: 'v1.0.0',
+    badge: 'Android',
+    image: camStart,
+    gallery: [camStart, camSettings],
+    overview: 'NfyniQ Cam runs on the Skydroid G20 ground controller and controls a pan-tilt-zoom camera over the Skydroid radio link. It plays the camera’s RTSP video with low latency, moves the camera with a swipe, the on-screen zoom rocker, the G20’s own sticks and buttons, or a USB or Bluetooth gamepad, and records video and photos with date and time file names. Presets, an automatic patrol between them and visual target tracking keep the camera on what matters. The live video can also be shared to a laptop on the G20’s hotspot.',
+    features: [
+      'Low-latency RTSP video with automatic reconnect and recording to MP4',
+      'Pan, tilt and zoom by swipe, zoom rocker, G20 sticks and buttons, or a USB / Bluetooth gamepad',
+      'Presets and an automatic patrol that visits them in order',
+      'Visual target tracking: draw a box and the camera keeps the target centred',
+      'Supports the SHJ-TW10 (ONVIF) and ZT6 cameras, each with its own settings',
+      'Photos and videos in an in-app gallery, named by date and time',
+      'Shares the live stream to a laptop on the G20 hotspot',
+      'Camera clock kept in sync with the controller'
+    ],
+    applications: [
+      'Long-range surveillance from drones, boats and masts',
+      'Inspection with a zoom camera over a radio link',
+      'Recording patrols and events in the field'
+    ],
+    techSpecs: {
+      'Built with': 'Kotlin, Android views, LibVLC',
+      'Camera control': 'ONVIF, SIYI protocol',
+      'Controller': 'Skydroid G20 (Skydroid RCSDK)',
+      'Supported OS': 'Android 10 or newer (ARM)'
+    },
+    downloads: [
+      { name: 'Android App (.apk)', file: 'NfyniQ-Cam-1.0.0.apk', size: '90.7 MB', path: `${RELEASES}/cam-v1.0.0/NfyniQ-Cam-1.0.0.apk` }
+    ],
+    dlTags: ['Android 10+', 'Skydroid G20', 'RTSP'],
+    releaseNotes: [
+      'First release as NfyniQ Cam',
+      'RTSP video, PTZ control, presets and patrol',
+      'Visual target tracking and recording',
+      'Stream sharing over the G20 hotspot'
+    ],
+    docId: 'nfyniqcam-manual'
+  },
+  {
     id: 'nfyniq-chat',
     name: 'NfyniQ Chat',
     isNew: true,
@@ -248,6 +349,91 @@ export const productsData = [
       'Ctrl+Shift+R global shortcut and start-at-sign-in option'
     ],
     docId: 'smart-reminder-manual'
+  },
+  {
+    id: 'gliderview',
+    name: 'GliderView',
+    tagline: 'Telemetry Station for Underwater Gliders',
+    shortDesc: 'Ground station for underwater gliders: live telemetry over a serial port, a 3D attitude view, map, dive analytics and dive history.',
+    keyCapability: 'Reads ten telemetry channels in CSV, JSON or tagged formats and shows them live with a 3D model of the glider.',
+    category: 'Marine & Acoustic Systems',
+    version: 'v1.0.0',
+    badge: 'Windows',
+    image: gliderDemo,
+    gallery: [gliderDemo],
+    overview: 'GliderView is a ground station for underwater gliders. It reads telemetry from a serial port (roll, pitch, heading, depth, temperature, pressure, battery voltage, current, state of charge and state of health) in CSV, JSON or tagged key-value form, and shows it live alongside a 3D model of the glider that follows its attitude. Tabs cover the map, analytics, depth control, the dive-cycle configuration and a dive history with power calculations that you can export to CSV. A demo mode shows the interface without a vehicle.',
+    features: [
+      'Ten telemetry channels over a serial port, in CSV, JSON or tagged formats',
+      '3D view of the glider that follows roll, pitch and heading',
+      'Map view, analytics and depth control tabs',
+      'Dive-cycle configuration and dive history with power calculations',
+      'Export the dive history to CSV',
+      'Raw data monitor in Settings; built-in demo mode'
+    ],
+    applications: [
+      'Monitoring underwater glider sea trials',
+      'Checking a vehicle’s sensors and attitude on the bench',
+      'Reviewing dives and battery use after a mission'
+    ],
+    techSpecs: {
+      'Built with': 'Python, PySide6 (QtPy), PyOpenGL, PyQtGraph',
+      'Input': 'Serial port (CSV, JSON or tagged values)',
+      'Supported OS': 'Windows 10/11 (x64)'
+    },
+    downloads: [
+      { name: 'Windows Installer (.exe)', file: 'GliderView_Setup_v1.0.0.exe', size: '37.8 MB', path: `${RELEASES}/gliderview-v1.0.0/GliderView_Setup_v1.0.0.exe` }
+    ],
+    dlTags: ['Windows 10/11 x64', 'Installer', 'Demo mode'],
+    releaseNotes: [
+      'Live telemetry with a 3D attitude view',
+      'Map, analytics, depth control and cycle configuration',
+      'Dive history with CSV export'
+    ],
+    docId: 'gliderview-manual'
+  },
+  {
+    id: 'ssh-remote-studio',
+    name: 'SSH Remote Studio',
+    tagline: 'Remote Workspace for Jetson and Raspberry Pi',
+    shortDesc: 'Edit files, run commands, transfer folders and watch CPU, memory and temperatures on a Linux board over SSH, all in one window.',
+    keyCapability: 'SFTP file explorer, code editor, terminals, service and log control and a live system monitor over one SSH connection.',
+    category: 'Developer Tools',
+    version: 'v3.0.0',
+    badge: 'Windows',
+    image: sshLogin,
+    gallery: [sshLogin],
+    overview: 'SSH Remote Studio is a desktop workspace for Linux boards such as the NVIDIA Jetson and Raspberry Pi. Connect over SSH with a password or key, browse the board’s files, open them in a code editor with syntax highlighting, and save them straight back. Run commands in terminal tabs, upload and download files and folders, compress and extract archives on the board, search inside files, start and stop systemd services, follow logs, and watch CPU, memory and temperatures in the system monitor. It comes with Retro 98, dark and light themes.',
+    features: [
+      'SSH sign-in with a password or key; saved devices (passwords are never saved)',
+      'SFTP file explorer with upload, download, bookmarks and quick open (Ctrl+P)',
+      'Code editor with syntax highlighting, find and replace, and optional .bak backups',
+      'Terminal tabs and a run output panel',
+      'Compress and extract zip and tar archives on the board',
+      'Search in files across the remote folder',
+      'systemd service control and log viewer',
+      'System monitor: CPU, memory, swap, temperatures and tegrastats on Jetson'
+    ],
+    applications: [
+      'Developing on a Jetson or Raspberry Pi from a Windows PC',
+      'Updating code and config on robots in the field',
+      'Checking services, logs and temperatures on a running vehicle'
+    ],
+    techSpecs: {
+      'Built with': 'Python, PySide6 (Qt 6), Paramiko',
+      'Connection': 'SSH and SFTP',
+      'Supported OS': 'Windows 10/11 (x64), single .exe, no install'
+    },
+    downloads: [
+      { name: 'Windows Standalone Executable (.exe)', file: 'SSH-Remote-Studio-3.0.0.exe', size: '49.4 MB', path: `${RELEASES}/sshstudio-v3.0.0/SSH-Remote-Studio-3.0.0.exe` }
+    ],
+    dlTags: ['Windows 10/11 x64', 'Portable .exe', 'No Install'],
+    releaseNotes: [
+      'File explorer, editor, terminals and transfers over SSH',
+      'Archives, search in files, services and logs',
+      'System monitor with Jetson tegrastats',
+      'Retro 98, dark and light themes'
+    ],
+    docId: 'sshstudio-manual'
   },
   {
     id: 'sonar-viewer',

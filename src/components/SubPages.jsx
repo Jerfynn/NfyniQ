@@ -277,6 +277,10 @@ export const Documentation = () => {
     { id: 'robosim-code', label: 'Controller Code (Lua)', category: 'RoboSim Studio' },
     { id: 'robosim-electronics', label: 'Electronics & ESP32 Firmware', category: 'RoboSim Studio' },
 
+    // NfyniQ SmartBMS and NfyniQ Cam
+    { id: 'smartbms-manual', label: 'NfyniQ SmartBMS User Manual', category: 'NfyniQ SmartBMS' },
+    { id: 'nfyniqcam-manual', label: 'NfyniQ Cam User Manual', category: 'NfyniQ Cam' },
+
     // NfyniQ Chat
     { id: 'nfyniq-chat-manual', label: 'NfyniQ Chat User Manual', category: 'NfyniQ Chat' },
     { id: 'nfyniq-chat-phones', label: 'Phones (Android & iPhone)', category: 'NfyniQ Chat' },
@@ -284,6 +288,10 @@ export const Documentation = () => {
 
     // Smart Reminder Assistant
     { id: 'smart-reminder-manual', label: 'Smart Reminder User Manual', category: 'Smart Reminder Assistant' },
+
+    // GliderView and SSH Remote Studio
+    { id: 'gliderview-manual', label: 'GliderView User Manual', category: 'GliderView' },
+    { id: 'sshstudio-manual', label: 'SSH Remote Studio User Manual', category: 'SSH Remote Studio' },
 
     // Sonar Viewer / Ping Viewer
     { id: 'sonar-manual', label: 'Sonar Viewer User Manual', category: 'Sonar Viewer' },
@@ -430,6 +438,107 @@ N                Toggle snapping
 M                Toggle audio mixer
 Ctrl+wheel       Zoom timeline
 Shift+wheel      Scroll timeline`}</pre>
+          </>
+        );
+
+      case 'smartbms-manual':
+        return (
+          <>
+            <h3 className="doc-section-title">NfyniQ SmartBMS — User Manual</h3>
+            <p>NfyniQ SmartBMS reads and configures lithium battery BMS boards over Bluetooth Low Energy.</p>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>1. Install</h4>
+            <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>Download <code>NfyniQ-SmartBMS-1.0.0.apk</code> on your phone (Android 8.0 or newer) and open it. Allow installs from your browser if Android asks.</li>
+              <li>Open the app and tap <strong>Allow Bluetooth access</strong>. Turn on Bluetooth (and Location on older Android versions).</li>
+            </ol>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>2. Connect</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>Keep the phone within a few metres of the battery. Batteries appear in the list as they are found; <strong>Batteries only</strong> hides other Bluetooth devices.</li>
+              <li>Tap a battery. The app tries JBD, Daly, JK and Webber protocols and keeps the one that answers. You can also choose the BMS type yourself.</li>
+              <li>No battery at hand? Tap <strong>Demo</strong> for a simulated 16S LiFePO4 pack.</li>
+            </ul>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>3. Screens</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li><strong>Status:</strong> state of charge, voltage, current, power, remaining capacity, switches, cell voltages, balancing and temperatures.</li>
+              <li><strong>Charts:</strong> voltage, current, state of charge, cell spread and temperature over 5 minutes, 30 minutes, 2 hours or the whole session.</li>
+              <li><strong>Settings:</strong> protection limits. Tap <strong>Read from BMS</strong>, then <strong>Unlock to edit</strong> with your PIN (default <code>1234</code>). Values are range-checked before they are written.</li>
+              <li><strong>More:</strong> alarm history, the raw data console, CSV log files and app settings.</li>
+            </ul>
+            <p>Change protection limits only if you know what your cells and wiring can take.</p>
+          </>
+        );
+
+      case 'nfyniqcam-manual':
+        return (
+          <>
+            <h3 className="doc-section-title">NfyniQ Cam — User Manual</h3>
+            <p>NfyniQ Cam runs on the Skydroid G20 ground controller and controls a PTZ camera over the Skydroid radio link.</p>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>1. Network</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>The Skydroid link uses the <code>192.168.144.x</code> network, so give the camera an address there (for example <code>192.168.144.68</code>), avoiding <code>.10</code>–<code>.12</code>, which the link units use.</li>
+              <li>Connect the camera to the air unit’s Ethernet port and power both.</li>
+            </ul>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>2. Install</h4>
+            <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>Copy <code>NfyniQ-Cam-1.0.0.apk</code> to the G20 and install it.</li>
+              <li>Open the app, tap <strong>SETTINGS</strong>, choose the camera model and check the IP address, then <strong>SAVE</strong>. The start screen shows when the link, ONVIF and video are up.</li>
+            </ol>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>3. Use</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>Swipe on the video to pan and tilt; use the <strong>ZOOM</strong> rocker, the G20 sticks and buttons, or a USB or Bluetooth gamepad.</li>
+              <li><strong>PRESETS</strong> saves and recalls positions; <strong>START PATROL</strong> visits them in turn. Any swipe stops the patrol.</li>
+              <li><strong>TRACK</strong>, then draw a box around a target, and the camera keeps it centred.</li>
+              <li><strong>PHOTO</strong> and <strong>REC</strong> save to Pictures/NfyniQCam and Movies/NfyniQCam, named by date and time.</li>
+              <li>The <strong>SHARE</strong> tab in Settings shows the address to watch the live video from a laptop on the G20 hotspot.</li>
+            </ul>
+          </>
+        );
+
+      case 'gliderview-manual':
+        return (
+          <>
+            <h3 className="doc-section-title">GliderView — User Manual</h3>
+            <p>GliderView shows live telemetry from an underwater glider received over a serial port.</p>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>1. Install</h4>
+            <p>Run <code>GliderView_Setup_v1.0.0.exe</code>. If SmartScreen appears, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>2. Telemetry format</h4>
+            <p>Send ten values per line: roll, pitch, yaw, depth, temperature, pressure, battery voltage, battery current, state of charge and state of health. CSV is recommended:</p>
+            <pre className="doc-code-block">{`12.42,-5.21,184.73,42.7,18.4,5.18,14.82,1.25,85.0,98.2`}</pre>
+            <p>JSON (<code>{'{"roll": 12.42, "pitch": -5.21, ...}'}</code>) and tagged values (<code>R:12.42,P:-5.21,Y:184.73,...</code>) also work.</p>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>3. Tabs</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li><strong>3D View</strong> and <strong>Map View</strong>: the glider’s attitude and position.</li>
+              <li><strong>Analytics</strong> and <strong>Depth Control</strong>: telemetry plots and depth.</li>
+              <li><strong>Cycle Config</strong> and <strong>Dive History</strong>: the dive cycle and power use per cycle, with <strong>Export to CSV</strong>.</li>
+              <li><strong>Settings</strong>: the serial port and the raw data monitor.</li>
+            </ul>
+          </>
+        );
+
+      case 'sshstudio-manual':
+        return (
+          <>
+            <h3 className="doc-section-title">SSH Remote Studio — User Manual</h3>
+            <p>SSH Remote Studio is a workspace for Linux boards such as the NVIDIA Jetson and Raspberry Pi, over one SSH connection.</p>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>1. Connect</h4>
+            <ol style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li>Run <code>SSH-Remote-Studio-3.0.0.exe</code>. There is nothing to install.</li>
+              <li>Enter the board’s IP address, port (22) and username, and sign in with a password or an SSH key. Tick <strong>Save this device</strong> to keep it in the list; passwords are never saved.</li>
+            </ol>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>2. Work on the board</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li><strong>Explorer:</strong> browse files, create, upload and download files and folders, and bookmark folders. <kbd>Ctrl</kbd>+<kbd>P</kbd> opens a file by name.</li>
+              <li><strong>Editor:</strong> syntax highlighting, find and replace; <strong>Save</strong> writes straight to the board, with an optional <code>.bak</code> backup.</li>
+              <li><strong>Terminal:</strong> open as many terminal tabs as you need.</li>
+              <li><strong>Archives:</strong> compress or extract zip and tar files on the board itself.</li>
+              <li><strong>Search:</strong> search inside files across a folder.</li>
+            </ul>
+            <h4 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontWeight: '700' }}>3. Watch the board</h4>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem', lineHeight: '1.6' }}>
+              <li><strong>Services:</strong> start, stop and check systemd services.</li>
+              <li><strong>Logs:</strong> follow a service’s journal or a log file.</li>
+              <li><strong>Monitor:</strong> CPU, memory, swap and temperatures, plus <code>tegrastats</code> on a Jetson.</li>
+            </ul>
           </>
         );
 
