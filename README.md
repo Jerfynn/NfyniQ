@@ -92,9 +92,9 @@ npm run build      # production build into dist/
 ---
 
 ## Contact form
-Messages are sent through Web3Forms (key in `.env`) with FormSubmit as a
-backup. The form only shows "Message sent" when a service confirms delivery;
-otherwise it shows an error with a pre-filled email button.
+Messages are sent through FormSubmit (formsubmit.co) to nfyniq@gmail.com. No
+key is needed. The form only shows "Message sent" when FormSubmit confirms
+delivery; otherwise it shows an error with a pre-filled email button.
 FormSubmit needs a one-time activation: the first time it is used it emails
 nfyniq@gmail.com a confirmation link.
 

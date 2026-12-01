@@ -63,19 +63,7 @@ const Contact = () => {
       inquiry_mode: isQuote ? 'Quotation Request' : 'Direct Inquiry'
     };
 
-    // Only report success when a service actually confirms delivery.
-    const sendWeb3Forms = async () => {
-      const key = import.meta.env.VITE_WEB3FORMS_KEY;
-      if (!key || key.length < 10) return false;
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ access_key: key, subject, from_name: `${formData.name} (NfyniQ Web)`, ...payload })
-      });
-      const json = await res.json().catch(() => ({}));
-      return res.ok && json.success === true;
-    };
-
+    // Only report success when FormSubmit actually confirms delivery.
     const sendFormSubmit = async () => {
       const res = await fetch('https://formsubmit.co/ajax/nfyniq@gmail.com', {
         method: 'POST',
@@ -88,10 +76,7 @@ const Contact = () => {
 
     try {
       let delivered = false;
-      try { delivered = await sendWeb3Forms(); } catch (err) { console.warn('Web3Forms failed', err); }
-      if (!delivered) {
-        try { delivered = await sendFormSubmit(); } catch (err) { console.warn('FormSubmit failed', err); }
-      }
+      try { delivered = await sendFormSubmit(); } catch (err) { console.warn('FormSubmit failed', err); }
       if (delivered) {
         setSubmitted(true);
       } else {
